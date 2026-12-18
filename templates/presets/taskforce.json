@@ -1,0 +1,25 @@
+{
+  "_name": "专项小组版",
+  "_scene": "为某个方案 / 活动临时组建的小群，周期短、成员少、只要轻量同步",
+  "preset": "taskforce",
+  "modules": {
+    "daily": true,
+    "projects": true,
+    "comments": true,
+    "likes": true,
+    "ai": false,
+    "reminderPanel": true,
+    "shareImage": true,
+    "shareLink": true
+  },
+  "reminder": {
+    "enabled": true,
+    "time": "18:00",
+    "workdaysOnly": false
+  },
+  "guide": [
+    "把专项拆成几个持续项目，指定负责人和结束日期",
+    "关闭 AI 写作助手，避免临时群成员误用",
+    "专项结束后导出日报图归档，然后停掉提醒任务"
+  ]
+}

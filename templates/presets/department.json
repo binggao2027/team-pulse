@@ -1,0 +1,25 @@
+{
+  "_name": "部门日常版",
+  "_scene": "部门日报 / 周报同步，成员固定，强调「今天做了什么」",
+  "preset": "department",
+  "modules": {
+    "daily": true,
+    "projects": true,
+    "comments": true,
+    "likes": true,
+    "ai": true,
+    "reminderPanel": true,
+    "shareImage": true,
+    "shareLink": true
+  },
+  "reminder": {
+    "enabled": true,
+    "time": "17:00",
+    "workdaysOnly": true
+  },
+  "guide": [
+    "先让成员填「今日其他工作」，一件一行，当天清零",
+    "跨天推进的事项才建持续项目，并填预计结束日期",
+    "下班前机器人发一次提醒，只@还没填的人"
+  ]
+}

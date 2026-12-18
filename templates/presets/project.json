@@ -1,0 +1,25 @@
+{
+  "_name": "项目攻坚版",
+  "_scene": "有明确起止日期的项目组，强调持续项目、到期预警与进展留痕",
+  "preset": "project",
+  "modules": {
+    "daily": true,
+    "projects": true,
+    "comments": true,
+    "likes": true,
+    "ai": true,
+    "reminderPanel": true,
+    "shareImage": true,
+    "shareLink": true
+  },
+  "reminder": {
+    "enabled": true,
+    "time": "17:30",
+    "workdaysOnly": true
+  },
+  "guide": [
+    "每个项目填开始日期与预计结束日期，临近 3 天自动进提醒面板",
+    "每天在持续项目下写一句「今天推进到哪」，历史进展折叠保留",
+    "负责人定期用「日报图」把项目状态发到项目群"
+  ]
+}
