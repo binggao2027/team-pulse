@@ -23,9 +23,39 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, 'app')
-SDK_LOCAL = os.path.join(APP, 'assets', 'wbcloud-sdk.js')
+TPL = os.path.join(ROOT, 'templates')
+
+# 两种布局自动兼容：
+#   · 仓库布局：app/{index.html,...} + templates/presets/*.json
+#   · 上传包扁平布局（WorkBuddy 只允许两级目录）：templates/{index.html,...} + templates/presets-*.json
+FLAT = (not os.path.exists(os.path.join(APP, 'app.js'))) and os.path.exists(os.path.join(TPL, 'app.js'))
+SDK_LOCAL = os.path.join(TPL, 'assets-wbcloud-sdk.js') if FLAT else os.path.join(APP, 'assets', 'wbcloud-sdk.js')
 SDK_URL = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js'
 QR_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data='
+
+
+def tpl_path(name):
+    """取模板文件的实际路径（兼容仓库布局与扁平上传布局）。"""
+    return os.path.join(TPL if FLAT else APP, name)
+
+
+def preset_path(preset):
+    if FLAT:
+        return os.path.join(TPL, 'presets-%s.json' % preset)
+    return os.path.join(ROOT, 'templates', 'presets', '%s.json' % preset)
+
+
+def iter_assets():
+    """遍历模板素材：仓库布局读 app/assets/*，扁平布局读 templates/assets-*。"""
+    if FLAT:
+        for fn in sorted(os.listdir(TPL)):
+            if fn.startswith('assets-'):
+                yield fn[len('assets-'):], os.path.join(TPL, fn)
+        return
+    d = os.path.join(APP, 'assets')
+    if os.path.isdir(d):
+        for fn in sorted(os.listdir(d)):
+            yield fn, os.path.join(d, fn)
 
 # 深海青视觉体系：旧橙色系 → 新办公色系。
 # 只在构建时做一次文本替换，模板保持可读、可审阅。
@@ -105,7 +135,7 @@ def apply_preset(cfg):
     preset = cfg.get('preset')
     if not preset:
         return cfg
-    path = os.path.join(ROOT, 'templates', 'presets', str(preset) + '.json')
+    path = preset_path(str(preset))
     if not os.path.exists(path):
         die('找不到场景预设：' + path)
     return deep_merge(load_json(path), cfg)
@@ -154,7 +184,7 @@ def render(cfg, out):
     }
 
     for name in TEXT_FILES:
-        src = os.path.join(APP, name)
+        src = tpl_path(name)
         if not os.path.exists(src):
             die('模板缺失：' + src)
         with open(src, encoding='utf-8') as f:
@@ -209,20 +239,19 @@ def render(cfg, out):
     # 静态素材
     assets_out = os.path.join(out, 'assets')
     os.makedirs(assets_out, exist_ok=True)
-    src_assets = os.path.join(APP, 'assets')
     import base64
-    for fn in os.listdir(src_assets):
+    for fn, src in iter_assets():
         if fn == 'wbcloud-sdk.js' or fn == 'qr.png':
             continue
         if fn.endswith('.b64'):
             # 图标以文本形式入库，构建时还原为 PNG（仓库保持纯文本可审阅）
-            with open(os.path.join(src_assets, fn), encoding='ascii') as f:
+            with open(src, encoding='ascii') as f:
                 raw = base64.b64decode(f.read().strip())
             with open(os.path.join(assets_out, fn[:-4]), 'wb') as f:
                 f.write(raw)
         else:
             # SVG 等文本素材直接复制
-            shutil.copy2(os.path.join(src_assets, fn), os.path.join(assets_out, fn))
+            shutil.copy2(src, os.path.join(assets_out, fn))
 
     # 云 SDK：优先本地缓存，否则在线取；都不行则提示（app.js 仍有 CDN 兜底）
     sdk_dst = os.path.join(assets_out, 'wbcloud-sdk.js')

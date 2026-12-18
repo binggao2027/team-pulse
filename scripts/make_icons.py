@@ -16,7 +16,12 @@ import os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, 'app', 'assets')
+if os.path.isdir(os.path.join(ROOT, 'app')):
+    OUT = os.path.join(ROOT, 'app', 'assets')
+    PREFIX = ''
+else:  # 上传包扁平布局：templates/assets-<name>
+    OUT = os.path.join(ROOT, 'templates')
+    PREFIX = 'assets-'
 os.makedirs(OUT, exist_ok=True)
 
 BG_TOP = (18, 108, 132)      # #126C84
@@ -77,7 +82,7 @@ def draw_mark(size, with_bg=True, maskable=False):
 
 
 def save_png(name, img):
-    path = os.path.join(OUT, name)
+    path = os.path.join(OUT, PREFIX + name)
     img.save(path, 'PNG', optimize=True)
     print('  %-26s %6d bytes' % (name, os.path.getsize(path)))
 

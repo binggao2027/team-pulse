@@ -1,6 +1,20 @@
 ---
 name: team-pulse-builder
-description: 团队进展同频搭建师。当用户说「做一个团队进展同步工具 / 工作日报系统 / 部门周报看板 / 项目进展群 / 给临时项目组做个填报页」，或希望用企业微信、飞书、钉钉做进展收集与下班提醒时使用。本技能引导 Agent 问清团队信息与场景，从零生成一个可部署、可换肤、可接群机器人的静态协作应用；适合部门、固定团队和临时专项小组。
+display_name: 团队进展同频搭建师
+display_name_en: Team Pulse Builder
+description: "团队进展同频搭建师。当用户说「做一个团队进展同步工具 / 工作日报系统 / 部门周报看板 / 项目进展群 / 给临时项目组做个填报页」，或希望用企业微信、飞书、钉钉做进展收集与下班提醒时使用。本技能引导 Agent 问清团队信息与场景，从零生成一个可部署、可换肤、可接群机器人的静态协作应用；适合部门、固定团队和临时专项小组。"
+description_zh: "一句话搭一个团队进展同步页：部门、固定团队或临时项目组每天填一句进展，持续项目逐日留痕，到点用企业微信 / 飞书 / 钉钉群机器人提醒。"
+description_en: "Build a lightweight team progress sync app in one go — daily one-line updates, ongoing project progress, and scheduled reminders via WeCom, Feishu or DingTalk group bots."
+version: 1.0.0
+author: "binggao2027"
+examples_zh:
+  - "帮我们部门搭一个每天填一句进展的团队进度页"
+  - "用企业微信群机器人每天 17:00 提醒大家填工作日报"
+  - "做一个持续项目进展看板，到期前提醒我"
+examples_en:
+  - "Build a daily progress page for our team to submit one-line updates"
+  - "Set up a WeCom group bot to remind everyone to fill in the work log at 17:00"
+  - "Create an ongoing project tracker with due-date reminders"
 agent_created: true
 ---
 
@@ -14,7 +28,7 @@ agent_created: true
 - **面向办公场景**：一个部门、一个固定团队、甚至为一个方案临时组建的小群。
 - **入口是链接，不是安装**：打开即用，不用注册；PWA 可加到手机 / 电脑桌面。
 - **提醒走官方机器人**：企业微信群机器人 / 飞书自定义机器人 / 钉钉自定义机器人。**不模拟点击微信客户端**。
-- **先给对方看效果**：仓库根目录 `index.html` 是门面页，`demo/` 是免云环境的可交互演示；对外介绍时先发预览链接，再谈定制。预览：https://team-pulse-preview.app.workbuddy.host/?sharecode=JAUXYZIHWZ
+- **先给对方看效果**：对外介绍时先发预览链接，再谈定制。预览：https://team-pulse-preview.app.workbuddy.host/?sharecode=JAUXYZIHWZ
 
 ## 何时使用
 
@@ -52,12 +66,12 @@ agent_created: true
 
 ### 第 2 步：生成配置
 
-以仓库根目录的 `config.example.json` 为底稿，复制成工作区里的 `team.config.json`，填入第 1 步的信息。
+以 `templates/config.example.json` 为底稿（GitHub 仓库里在根目录同名文件），复制成工作区里的 `team.config.json`，填入第 1 步的信息。
 
 - `brand`：团队名、简称、应用名、标语、主题色。
 - `workspace`：部署后得到的域名、`publishableKey`、`shareCode`、完整访问地址。
 - `members`：成员数组。
-- `preset`：场景预设，见 `templates/presets/`。
+- `preset`：场景预设，见 `templates/` 下的 `presets-*.json`（GitHub 仓库为 `templates/presets/*.json`）。
 - `modules`：模块开关，预设已给出合理默认值，可覆盖。
 - `reminder`：渠道、时间、Webhook、姓名到手机号的映射（仅企微 / 钉钉 @ 用）。
 
