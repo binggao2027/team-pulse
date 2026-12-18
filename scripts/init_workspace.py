@@ -158,10 +158,18 @@ def render(cfg, out):
     assets_out = os.path.join(out, 'assets')
     os.makedirs(assets_out, exist_ok=True)
     src_assets = os.path.join(APP, 'assets')
+    import base64
     for fn in os.listdir(src_assets):
         if fn == 'wbcloud-sdk.js' or fn == 'qr.png':
             continue
-        shutil.copy2(os.path.join(src_assets, fn), os.path.join(assets_out, fn))
+        if fn.endswith('.b64'):
+            # 图标以文本形式入库，构建时还原为 PNG（仓库保持纯文本可审阅）
+            with open(os.path.join(src_assets, fn), encoding='ascii') as f:
+                raw = base64.b64decode(f.read().strip())
+            with open(os.path.join(assets_out, fn[:-4]), 'wb') as f:
+                f.write(raw)
+        elif fn.endswith('.png'):
+            shutil.copy2(os.path.join(src_assets, fn), os.path.join(assets_out, fn))
 
     # 云 SDK：优先本地缓存，否则在线取；都不行则提示（app.js 仍有 CDN 兜底）
     sdk_dst = os.path.join(assets_out, 'wbcloud-sdk.js')
