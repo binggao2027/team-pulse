@@ -1,0 +1,1385 @@
+/* 重要工作进展记录 · 团队进展同频生物 */
+:root{
+  /* 团队进展同频品牌色：橙渐变 #FF6200 → #FF8922，配深黑 */
+  --navy:#1a1a18; --navy2:#2b2723; --brand:#FF7A15; --brand-d:#E86300; --brand-l:#FFF2E6;
+  --teal:#FF7A15; --teal-d:#E86300; --teal-l:#FFF2E6; /* 引擎变量沿用 teal 命名，值为品牌橙 */
+  --bg:#f7f6f4; --card:#fff; --ink:#231d18; --muted:#8a7f75;
+  --line:#efe9e2; --boss:#FF6200; --boss-l:#FFF1E5; --red:#d64545;
+  --shadow:0 2px 12px rgba(40,25,10,.06); --shadow2:0 8px 32px rgba(40,25,10,.14);
+  --r:14px; --maxw:760px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
+button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+/* ---------- 通用 ---------- */
+.btn{border:0;border-radius:9px;padding:9px 16px;font-weight:600;transition:.18s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-d)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-lg{padding:12px 26px;font-size:14.5px}
+.btn-danger{background:#fff;color:var(--red);border:1px solid #f0c9c9}
+.icon-btn{background:none;border:0;font-size:16.5px;color:var(--muted);padding:4px 8px}
+.tip{color:var(--muted);font-size:11px;font-weight:400}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;margin-bottom:7px;font-size:13px}
+.field input[type=text],.field input[type=datetime-local],.field textarea,.field select,.search{
+  width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fbfcfd;outline:none;transition:.18s}
+.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px var(--teal-l)}
+.field textarea{resize:vertical;line-height:1.7}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.switch-line{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.switch-line input{width:20px;height:20px;accent-color:var(--teal)}
+
+/* ---------- 登舱 ---------- */
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-bg{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#FF8922 0%,#5a3310 55%,#1a1a18 100%)}
+.gate-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;opacity:.5}
+.gate-card{position:relative;width:100%;max-width:400px;background:rgba(255,255,255,.97);border-radius:20px;padding:34px 30px 24px;box-shadow:var(--shadow2);text-align:center}
+.gate-mark{width:62px;height:62px;margin:0 auto 12px;color:var(--teal)}
+.gate-mark svg{width:100%;height:100%}
+.gate-brand{font-size:26px;font-weight:800;letter-spacing:2px;color:var(--navy)}
+.gate-sub{color:var(--teal);font-size:12px;font-weight:600;margin-top:2px}
+.gate-desc{color:var(--muted);margin:10px 0 22px;font-size:13px}
+.gate-field{text-align:left;background:#f7fafb;border-radius:12px;padding:16px;margin-bottom:18px}
+.gate-field>label{display:block;font-weight:600;font-size:12px;margin-bottom:6px}
+.name-row{display:flex;gap:8px;margin-bottom:12px}
+.name-row select,.name-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;outline:none}
+.radio-line{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0;cursor:pointer}
+.radio-line input{accent-color:var(--teal)}
+.gate-card>.btn{width:100%}
+.gate-foot{font-size:10px;color:#9aa9b6;margin-top:16px}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;padding:12px max(16px,calc((100vw - var(--maxw))/2));display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-text{min-width:0}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand-mark img{width:100%;height:100%;object-fit:contain}
+.brand-text b{display:block;font-size:14px;letter-spacing:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text small{display:block;font-size:9px;color:#ffc08a}
+.top-actions{display:flex;align-items:center;gap:8px}
+.avatar{width:36px;height:36px;border-radius:50%;border:2px solid #FF8922;background:#4a2e18;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.avatar-me{width:34px;height:34px;padding:0}
+
+/* ---------- Hero ---------- */
+.hero{background:linear-gradient(135deg,#241a12 0%,#5a3310 100%);color:#fff;padding:12px max(16px,calc((100vw - var(--maxw))/2)) 0}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero-date{font-size:11px;color:#ffc08a;letter-spacing:.5px}
+.hero h1{font-size:20px;margin:4px 0 2px;font-weight:700;line-height:1.28}
+.hero p{margin:0;color:#e8cdb6;font-size:11.5px}
+.ring-wrap{position:relative;width:78px;height:78px;flex:none}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg,.ring-fill{fill:none;stroke-width:8}
+.ring-bg{stroke:rgba(255,255,255,.14)}
+.ring-fill{stroke:url(#ringGrad);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset .6s ease}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-label b{font-size:15.5px;line-height:1}
+.ring-label small{font-size:9px;color:#e8cdb6;margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px;padding-bottom:11px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:8px 12px}
+.stat b{display:block;font-size:16.5px;line-height:1.2}
+.stat small{font-size:10px;color:#e8cdb6}
+
+/* ---------- 进度提醒 ---------- */
+.reminder-box{margin:2px 0 12px;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 4px 18px rgba(0,0,0,.12);color:#3a2f27}
+.rm-head{display:flex;align-items:center;gap:7px;padding:0 0 7px;margin-bottom:2px;border-bottom:1px solid var(--line)}
+.rm-head b{font-size:13.5px;color:#3a2f27}
+.rm-count{background:#FF6200;color:#fff;font-size:11px;font-weight:700;line-height:1;border-radius:20px;padding:3px 7px;min-width:18px;text-align:center}
+.rm-row{display:flex;align-items:flex-start;gap:9px;padding:6px 0}
+.rm-row + .rm-row{border-top:1px solid var(--line)}
+.rm-ico{flex:none;width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1}
+.rm-ico.warn{background:#FFF1E0;color:#E86300}
+.rm-ico.over{background:#FDECEC;color:var(--red)}
+.rm-ico.ok{background:#E9F6F0;color:#1E9E6A}
+.rm-body{flex:1;min-width:0;font-size:12.5px;line-height:1.5}
+.rm-body b{font-weight:700}
+.rm-body .rm-sub{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.rm-go{flex:none;border:1px solid #FFC48C;background:#FFF7EF;color:#C25A0B;border-radius:20px;padding:4px 11px;font-size:11px;font-family:inherit;white-space:nowrap}
+.rm-go:hover{background:#FFE9D5}
+.rm-names{color:#C25A0B;font-weight:600}
+.rm-empty{font-size:12px;color:var(--muted);text-align:center;padding:4px 0}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;background:#fff;border-bottom:1px solid var(--line);padding:0 max(16px,calc((100vw - var(--maxw))/2));position:sticky;top:58px;z-index:20}
+.tab{flex:1;background:none;border:0;padding:11px 4px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;transition:.18s}
+.tab.active{color:var(--teal);border-bottom-color:var(--teal)}
+
+/* ---------- 内容区 ---------- */
+main{max-width:var(--maxw);margin:0 auto;padding:8px 16px 96px}
+.view{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.member-strip{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 9px;scrollbar-width:none}
+.member-strip::-webkit-scrollbar{display:none}
+.member{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none;width:58px;cursor:pointer}
+.member .avatar{width:42px;height:42px;font-size:14px;border-color:#e0d6cc;position:relative}
+.member.done .avatar{border-color:var(--teal);background:var(--teal-l);color:var(--teal-d)}
+.member.boss .avatar{border-color:var(--boss);background:var(--boss-l);color:var(--boss)}
+.member small{font-size:10px;color:var(--muted);max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member.done small{color:var(--teal-d);font-weight:600}
+.stream-head{display:flex;align-items:baseline;justify-content:space-between;margin:8px 2px 12px}
+.stream-title{font-weight:700;font-size:14.5px}
+.stream-hint{font-size:10px;color:var(--muted)}
+.stream{position:relative;padding-left:0}
+.stream::before{content:"";position:absolute;left:20px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--teal),var(--line));}
+
+/* ---------- 进度卡片 ---------- */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px 14px 56px;margin-bottom:12px;animation:fade .3s ease}
+.card .avatar{position:absolute;left:0;top:14px;width:40px;height:40px;border-color:#e0d6cc;background:#f6efe8;color:#8a6b52;font-size:13px}
+.card.mine .avatar{border-color:var(--teal);background:var(--teal);color:#fff}
+.card.boss-author .avatar{border-color:var(--boss);background:var(--boss);color:#fff}
+.card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-name{font-weight:700;font-size:14px}
+.role-tag{font-size:9px;padding:2px 7px;border-radius:20px;background:#f2ece6;color:var(--muted);font-weight:600}
+.role-tag.boss{background:var(--boss-l);color:var(--boss)}
+.card-time{margin-left:auto;font-size:10px;color:var(--muted)}
+.card-progress{margin:8px 0 0;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.card-progress.empty{color:#a8b5bf;font-style:italic}
+.plan-box{margin-top:11px;background:#fff9f4;border:1px solid #ffe4cc;border-radius:10px;padding:10px 12px}
+.plan-title{font-weight:600;font-size:12px;color:var(--teal-d);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.plan-title::before{content:"◇";font-size:11px}
+.plan-track{position:relative;height:6px;background:#f0e3d6;border-radius:6px;margin:14px 0 8px}
+.plan-fill{position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,#FF6200,#FF8922);border-radius:6px}
+.plan-dot{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--teal)}
+.plan-dot.start{left:0}
+.plan-dot.end{right:0}
+.plan-dates{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.plan-dates b{color:var(--ink);font-weight:600}
+.edit-badge{display:inline-block;margin-top:7px;font-size:9px;color:var(--boss);background:var(--boss-l);padding:2px 8px;border-radius:20px}
+.card-foot{display:flex;align-items:center;gap:12px;margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}
+.act-btn{background:none;border:0;color:var(--muted);font-size:11px;padding:2px 0;display:flex;align-items:center;gap:4px}
+.act-btn:hover{color:var(--teal)}
+.act-btn.comment-btn.has-comments{color:var(--boss);font-weight:600}
+
+/* ---------- 批注 ---------- */
+.comment-item{background:var(--boss-l);border-left:3px solid var(--boss);border-radius:0 8px 8px 0;padding:7px 10px;margin-top:8px;font-size:12px}
+.comment-item b{color:var(--boss);font-size:11px}
+.comment-item time{float:right;font-size:9px;color:#b99a6b}
+.comment-item p{margin:3px 0 0;line-height:1.6}
+
+/* ---------- 面板 ---------- */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.panel-head b{font-size:14px}
+.panel-head span{font-size:11px;color:var(--muted)}
+.search{max-width:220px;padding:7px 10px;font-size:12px}
+
+/* ---------- 日历（压缩上下留白，行高固定） ---------- */
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-head{text-align:center;font-size:10px;color:var(--muted);padding:1px 0 2px}
+.cal-day{height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:11px;cursor:pointer;position:relative;border:1px solid transparent;transition:.15s}
+.cal-day:hover{background:var(--teal-l)}
+.cal-day.today{border-color:var(--teal);font-weight:700;color:var(--teal-d)}
+.cal-day.has-data{background:var(--teal-l);font-weight:600}
+.cal-day.has-data::after{content:"";position:absolute;bottom:2px;width:3px;height:3px;border-radius:50%;background:var(--teal)}
+.cal-day.selected{background:var(--teal);color:#fff}
+.cal-day.selected::after{background:#fff}
+.cal-day.blank{cursor:default}
+
+/* ---------- 历史 ---------- */
+.history-list{max-height:460px;overflow-y:auto}
+.h-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.h-item:last-child{border-bottom:0}
+.h-date{flex:none;width:52px;font-size:10px;color:var(--muted);text-align:center;line-height:1.3}
+.h-date b{display:block;font-size:14.5px;color:var(--ink)}
+.h-body{flex:1;min-width:0}
+.h-body b{font-size:12px}
+.h-body p{margin:2px 0 0;font-size:12px;color:#43586a;white-space:pre-wrap;word-break:break-word}
+.h-body .h-comment{color:var(--boss);font-size:11px;margin-top:4px}
+.h-empty{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+
+/* ---------- 填写页 ---------- */
+.mine-panel{padding:18px}
+.identity-inline{background:var(--teal-l);border:1px solid #ffdcbb;border-radius:12px;padding:14px;margin-bottom:18px}
+.identity-inline .id-row{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.identity-inline .field{margin-bottom:0}
+.identity-inline .field label{font-size:12px}
+@media(max-width:520px){.identity-inline .id-row{grid-template-columns:1fr}}
+.ai-bar{display:flex;align-items:center;gap:7px;margin-top:9px;flex-wrap:wrap}
+.ai-label{font-size:10px;font-weight:700;color:var(--teal);background:var(--teal-l);padding:3px 8px;border-radius:20px}
+.ai-btn{border:1px solid #ffd9b8;background:#fff;color:var(--teal-d);border-radius:7px;padding:4px 12px;font-size:11px;font-weight:600;transition:.15s}
+.ai-btn:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ai-count{margin-left:auto;font-size:10px;color:var(--muted)}
+.ai-tip{background:#fff8f1;border:1px solid #ffe2c6;border-radius:8px;padding:8px 11px;font-size:11px;color:var(--teal-d);margin-top:8px}
+.plan-fields{background:#fdfaf7;border:1px solid var(--line);border-radius:11px;padding:14px;margin:4px 0 16px}
+.plan-history{margin-top:10px;font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+.plan-history div{margin:3px 0}
+.mine-actions{display:flex;align-items:center;gap:14px}
+.saved-hint{color:var(--teal);font-size:12px;font-weight:600;animation:pop .3s}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+.tips-panel p{font-size:12px;color:#52697a;margin:6px 0}
+.tips-panel em{color:var(--teal-d);font-style:normal;background:var(--teal-l);padding:1px 5px;border-radius:4px}
+
+/* ---------- FAB / 底栏 ---------- */
+.fab{position:fixed;right:max(18px,calc((100vw - var(--maxw))/2 + 18px));bottom:80px;width:52px;height:52px;border-radius:50%;border:0;background:linear-gradient(135deg,#FF6200,#FF8922);color:#fff;font-size:26px;line-height:1;box-shadow:0 6px 18px rgba(255,122,21,.4);z-index:25;transition:.2s}
+.fab:hover{transform:scale(1.07)}
+.bottom-nav{display:none}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}
+.empty-ico{font-size:37px;color:#c8d6dd}
+.empty p{margin:8px 0 14px}
+
+/* ---------- 弹层 ---------- */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(8,18,28,.55);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+.sheet{width:100%;max-width:var(--maxw);background:#fff;border-radius:18px 18px 0 0;padding:20px;max-height:86vh;overflow-y:auto;animation:up .25s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+.sheet-wide{max-width:560px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-head b{font-size:14.5px}
+.sheet-desc{font-size:12px;color:var(--muted);margin:0 0 14px}
+.comment-list{max-height:44vh;overflow-y:auto}
+.comment-compose{display:flex;gap:8px;margin-top:12px;align-items:flex-end}
+.comment-compose textarea{flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 11px;resize:none;outline:none}
+.comment-compose textarea:focus{border-color:var(--teal)}
+.image-preview{background:#eef2f4;border-radius:12px;padding:12px;text-align:center}
+.image-preview img{max-width:100%;max-height:58vh;border-radius:6px;box-shadow:var(--shadow)}
+.share-actions{display:flex;align-items:center;gap:12px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:90;background:var(--navy);color:#fff;padding:10px 20px;border-radius:24px;font-size:12px;box-shadow:var(--shadow2);animation:up .2s}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:560px){
+  .hero h1{font-size:18.5px}
+  .field-row{grid-template-columns:1fr}
+  .stats{gap:6px}
+  .stat{padding:8px 9px}
+  .stat b{font-size:14.5px}
+  .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:6px 0 max(6px,env(safe-area-inset-bottom))}
+  .bn{flex:1;background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px}
+  .bn span{font-size:17.5px;line-height:1}
+  .bn.active{color:var(--teal);font-weight:700}
+  .bn-add span{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#FF6200,#FF8922);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 4px 12px rgba(255,122,21,.4)}
+  .fab{bottom:74px;right:16px;width:46px;height:46px;font-size:22px}
+  .tabs{top:56px}
+}
+@media(min-width:561px){.modal{align-items:center}.sheet{border-radius:18px}.fab{display:none}}
+
+/* ===== 安装到桌面引导 ===== */
+.install-banner{display:flex;align-items:center;gap:10px;margin:10px max(16px,calc((100vw - var(--maxw))/2));padding:11px 12px;background:linear-gradient(135deg,#FFF2E6,#FFE6D0);border:1px solid #FFD0A8;border-radius:13px;box-shadow:var(--shadow)}
+.install-banner-ico{flex:none;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#FF6200,#FF8922);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
+.install-banner-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.install-banner-txt b{font-size:12px;color:#7a3a00}
+.install-banner-txt span{font-size:10px;color:#a35c1c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.install-banner .btn{flex:none;padding:7px 14px}
+.install-banner-x{flex:none;border:0;background:none;color:#c98b52;font-size:13px;padding:4px;cursor:pointer}
+.install-panel{margin-top:14px}
+.install-intro{font-size:12px;color:var(--muted);margin:4px 0 12px;line-height:1.6}
+.install-guide{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.guide-block{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.guide-title{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.guide-ico{color:#FF7A15;font-size:14px}
+.guide-block p{font-size:11px;color:var(--muted);line-height:1.6;margin:3px 0}
+.guide-block p b{color:#E86300}
+.guide-note{color:#b08457!important;font-size:10px!important}
+#btn-install-panel{width:100%;margin-top:12px}
+.install-state{text-align:center;font-size:11px;color:#0b8577;margin:8px 0 0}
+@media(max-width:560px){.install-guide{grid-template-columns:1fr}}
+
+/* ===== 两类工作：持续项目 / 今日其他工作 ===== */
+.work-section{margin-bottom:20px}
+.work-section-head{margin:0 0 12px}
+.work-section-head b{font-size:13px;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sec-tag{font-size:9px;font-weight:700;color:#fff;background:linear-gradient(135deg,#FF6200,#FF8922);padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+.sec-tag-plain{background:#eef1f3;color:#7d8b96}
+.sec-desc{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+.project-section{padding-bottom:18px;border-bottom:1px dashed var(--line)}
+.my-projects{display:flex;flex-direction:column;gap:9px;margin-bottom:10px}
+.proj-item{background:linear-gradient(135deg,#FFF6ED,#FFF1E4);border:1px solid #FFD9B3;border-left:4px solid #FF7A15;border-radius:11px;padding:11px 12px;position:relative}
+.proj-item.done{opacity:.62;border-left-color:#b9c4cc;background:#f4f6f7}
+.proj-row{display:flex;align-items:flex-start;gap:8px}
+.proj-title{flex:1;font-weight:700;font-size:13px;color:var(--ink);line-height:1.4;word-break:break-all}
+.proj-title .proj-status{font-size:9px;font-weight:700;color:#E86300;background:#FFE3CC;padding:1px 7px;border-radius:20px;margin-right:6px}
+.proj-item.done .proj-status{color:#7d8b96;background:#e6ebee}
+.proj-note{font-size:11px;color:#8a6b4d;margin:6px 0 0;line-height:1.5}
+.proj-note.empty{color:#b3a396;font-style:italic}
+.proj-meta{font-size:10px;color:#a08a75;margin-top:7px;display:flex;gap:12px;flex-wrap:wrap}
+.proj-meta b{color:#c2681a}
+.proj-edit-badge{display:inline-block;font-size:9px;color:#c2681a;background:#FFE9D4;padding:1px 7px;border-radius:20px}
+.proj-tools{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.proj-tools button{border:1px solid #FFD0A8;background:#fff;color:#c2681a;border-radius:7px;font-size:10px;padding:4px 9px;cursor:pointer;transition:.15s}
+.proj-tools button:hover{background:#FFF0E2}
+.proj-tools button.danger{border-color:#efd0d0;color:#c25b5b}
+.proj-tools button.restore{border-color:#cbe6df;color:#0b8577}
+.proj-empty{font-size:11px;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:14px;text-align:center;margin-bottom:10px}
+.btn-soft{border:1px dashed #FFB877;background:#FFF8F1;color:#E86300}
+.btn-soft:hover{background:#FFF0E2}
+.project-form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.form-actions{display:flex;gap:8px;margin-top:4px}
+.proj-done-divider{font-size:10px;color:var(--muted);margin:12px 0 8px;font-weight:600}
+
+/* ===== 建议与点赞 ===== */
+.comment-item .like-row{display:flex;align-items:center;gap:8px;margin-top:7px}
+.like-btn{border:1px solid var(--line);background:#fff;border-radius:20px;padding:3px 11px;font-size:11px;color:var(--muted);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:4px}
+.like-btn:hover{border-color:#FFB877;color:#E86300}
+.like-btn.liked{background:#FFF0E2;border-color:#FFB877;color:#E86300;font-weight:700}
+.like-btn:disabled{opacity:.6;cursor:default}
+
+/* ===== 今日流中的持续项目（重点置顶） ===== */
+.stream-proj-wrap{background:linear-gradient(135deg,#FFF8F0,#FFF3E6);border:1px solid #FFDFBC;border-radius:12px;padding:10px 11px;margin:10px 0 12px}
+.sp-wrap-title{font-size:10px;font-weight:700;color:#C96A12;letter-spacing:.3px;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.sp-wrap-title::before{content:"";width:3px;height:12px;border-radius:2px;background:linear-gradient(#FF6200,#FF8922)}
+.stream-proj{background:#fff;border:1px solid #FFE3C8;border-left:3px solid #FF7A15;border-radius:9px;padding:9px 10px;margin-bottom:8px}
+.stream-proj:last-child{margin-bottom:0}
+.sp-top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.sp-badge{font-size:9px;font-weight:700;color:#fff;background:linear-gradient(135deg,#FF6200,#FF8922);padding:1px 7px;border-radius:20px;white-space:nowrap}
+.sp-title{font-size:13px;font-weight:700;color:var(--ink);line-height:1.4;word-break:break-all}
+.sp-note{font-size:11px;color:#8a6b4d;margin:6px 0 0;line-height:1.5}
+.stream-proj .plan-track{margin:11px 0 7px}
+.stream-proj .plan-dates{font-size:10px}
+.stream-proj .edit-badge{font-size:9px;margin-top:7px}
+.card .card-progress{margin-top:6px}
+
+/* ===== 身份置顶面板 ===== */
+.identity-panel{background:linear-gradient(135deg,#FFF9F3,#FFF4E8);border:1px solid #FFD9B8;padding:14px 16px}
+.identity-panel .panel-head{margin-bottom:10px}
+.identity-panel .panel-head b{font-size:13px}
+.identity-panel .id-row{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.identity-panel .field{margin-bottom:0}
+.identity-panel .field label{font-size:11px;color:#a2713f;margin-bottom:5px;display:block}
+@media(max-width:520px){.identity-panel .id-row{grid-template-columns:1fr}}
+
+/* ===== 可折叠区 ===== */
+.ws-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.collapse-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:20px;padding:3px 10px;font-size:10px;cursor:pointer;transition:.15s;flex:none}
+.collapse-btn:hover{border-color:#FFB877;color:#E86300}
+.collapse-ico{display:inline-block;transition:transform .2s;font-size:9px;line-height:1}
+.collapse-btn[aria-expanded="false"] .collapse-ico{transform:rotate(-90deg)}
+#projects-body.collapsed{display:none}
+
+/* ===== 项目每日进展（我的填写） ===== */
+.proj-progress-row{display:flex;align-items:center;gap:8px;margin-top:9px}
+.proj-progress-row .plan-track{flex:1;margin:0}
+.proj-pct{font-size:10px;font-weight:700;color:#C96A12;flex:none;min-width:34px;text-align:right}
+.proj-today{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:8px}
+.proj-today.ok{color:#0b7a55;background:#E4F6EE}
+.proj-today.todo{color:#C96A12;background:#FFEBD8}
+.proj-latest{font-size:11px;color:#7a5a3d;margin:7px 0 0;line-height:1.5}
+.proj-latest b{color:#C2681A;font-weight:600}
+.proj-timeline{margin-top:9px;border-top:1px dashed #FFDCC0;padding-top:8px}
+.proj-timeline summary{font-size:10px;color:#C2681A;cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:5px}
+.proj-timeline summary::-webkit-details-marker{display:none}
+.proj-timeline summary::after{content:"▾";font-size:8.5px;transform:translateY(-1px)}
+.proj-timeline[open] summary::after{transform:rotate(180deg)}
+.tl-item{display:flex;gap:8px;font-size:11px;color:#5f4a38;line-height:1.5;margin-top:8px}
+.tl-date{flex:none;font-size:9px;font-weight:700;color:#fff;background:linear-gradient(135deg,#FF6200,#FF8922);border-radius:6px;padding:2px 6px;height:fit-content;white-space:nowrap}
+.tl-item.today .tl-date{box-shadow:0 0 0 3px #FFE6D0}
+.tl-text{flex:1;word-break:break-word}
+
+/* ===== 今日流里的项目：今日进展 + 时间进度 ===== */
+.sp-today{display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#6d5137;background:#FFF6EA;border:1px dashed #FFD3A8;border-radius:8px;padding:6px 8px;margin-top:8px;line-height:1.5}
+.sp-today .sp-today-tag{flex:none;font-size:8.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,#FF6200,#FF8922);border-radius:4px;padding:2px 5px;margin-top:1px}
+.sp-today.none{color:#b09a86;font-style:italic;background:#FAF7F4;border-color:#EEE5DC}
+.sp-proj-progress{display:flex;align-items:center;gap:8px;margin-top:9px}
+.sp-proj-progress .plan-track{flex:1;margin:0}
+.sp-proj-progress .sp-pct{font-size:9px;color:#C96A12;font-weight:700;flex:none}
+
+/* ===== 项目进展弹层 ===== */
+.pu-count{text-align:right;font-size:10px;color:var(--muted);margin-top:4px}
+.pu-progress{background:#FAF7F4;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.pu-progress .plan-track{margin:6px 0 8px}
+.pu-progress .pu-row{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.pu-progress .pu-row b{color:var(--ink);font-weight:600}
+.pu-big{font-size:18.5px;font-weight:700;color:#E86300;line-height:1}
+.pu-hint{font-size:10px;color:#a08a75;margin-top:6px}
+
+/* ===== 项目区小工具 ===== */
+.proj-count{font-size:9px;font-weight:600;color:#C96A12;background:#FFEEDD;border-radius:20px;padding:2px 8px}
+.proj-tools button.today-btn{background:linear-gradient(135deg,#FF6200,#FF8922);border-color:transparent;color:#fff;font-weight:700}
+.proj-tools button.today-btn:hover{filter:brightness(1.05);background:linear-gradient(135deg,#FF6200,#FF8922)}
+.sp-tools{margin-top:9px}
+.sp-update{border:1px solid #FFC79A;background:#fff;color:#E86300;border-radius:7px;font-size:10px;font-weight:700;padding:4px 11px;cursor:pointer}
+.sp-update:hover{background:#FFF3E8}
+
+/* ===== 层级梳理：员工卡 → 项目组 → 单项目（三层清晰并列） ===== */
+.proj-group{margin:10px 0 12px;padding-left:11px;border-left:2px solid #FFE1C6}
+.proj-group .sp-wrap-title{margin-bottom:8px;padding-left:0}
+.proj-group .stream-proj{margin-bottom:8px}
+.proj-group .stream-proj:last-child{margin-bottom:0}
+.stream-proj-wrap{background:none;border:0;padding:0}
+.me-tag{font-size:9px;font-weight:700;color:#fff;background:linear-gradient(135deg,#FF6200,#FF8922);border-radius:4px;padding:1px 6px;margin-left:-2px}
+.daily-block{margin-top:10px}
+.daily-label{font-size:9px;font-weight:700;color:#8a7a6c;letter-spacing:.3px;margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.daily-label::before{content:"";width:3px;height:10px;border-radius:2px;background:#d9cdc2}
+.daily-block .card-progress{margin-top:2px}
+
+/* 筛选条 */
+.stream-filter{margin:0 0 10px}
+.filter-chip{display:inline-flex;align-items:center;gap:8px;background:#FFF2E6;border:1px solid #FFD3A8;color:#B85A0C;border-radius:20px;padding:5px 10px 5px 12px;font-size:11px}
+.filter-chip b{color:#E86300}
+.filter-x{border:0;background:#FFE0C4;color:#B85A0C;width:18px;height:18px;border-radius:50%;font-size:9px;line-height:1;cursor:pointer}
+.member.active .avatar{box-shadow:0 0 0 3px #FFD3A8;border-color:#FF6200}
+.member.active small{color:#E86300;font-weight:700}
+
+/* 统计卡可点 */
+.stat-btn{cursor:pointer;font-family:inherit;text-align:left;color:inherit;-webkit-tap-highlight-color:transparent}
+.stat-btn:hover{background:rgba(255,255,255,.14)}
+
+/* 每日进展折叠（自绘，避免 details 在部分浏览器下高度异常） */
+.pt-toggle{display:flex;align-items:center;gap:5px;border:0;background:none;padding:0;font-size:10px;color:#C2681A;font-weight:600;cursor:pointer;font-family:inherit}
+.pt-ico{display:inline-block;font-size:8.5px;transition:transform .18s;line-height:1}
+.pt-toggle.open .pt-ico{transform:rotate(180deg)}
+.pt-body[hidden]{display:none}
+
+/* 统计卡改为两个，等宽铺满 */
+.stats{grid-template-columns:repeat(2,1fr)}
+
+/* ===== 单条持续项目：右侧靠边收起（收起后只留项目名称） ===== */
+.sp-top .sp-title{flex:1;min-width:0}
+.proj-fold{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:3px;border:1px solid #FFD0A8;background:#fff;color:#C2681A;border-radius:20px;padding:2px 8px;font-size:9px;font-weight:600;cursor:pointer;transition:.15s;line-height:1.6;font-family:inherit}
+.proj-fold:hover{background:#FFF0E2;border-color:#FFB877}
+.proj-fold .pf-ico{font-size:8.5px;display:inline-block;transition:transform .2s;line-height:1}
+.proj-fold.is-folded{background:#FFF0E2;border-color:#FFB877;color:#E86300}
+.proj-fold.is-folded .pf-ico{transform:rotate(-90deg)}
+.proj-item.folded > *:not(.proj-row){display:none}
+.stream-proj.folded > *:not(.sp-top){display:none}
+.proj-item.folded{padding-bottom:12px}
+.stream-proj.folded{padding-bottom:10px}
+
+/* ===== 所有人（成员条第一位） ===== */
+.member-all .avatar{background:#F2ECE5;border-color:#ddd2c6;color:#7a6a5c;font-size:12px;font-weight:700}
+.member-all.active .avatar{background:linear-gradient(135deg,#FF6200,#FF8922);border-color:#FF6200;color:#fff}
+.member-all small{color:#7a6a5c}
+.member-all.active small{color:#E86300;font-weight:700}
+
+/* ===== 建议区：更大的按钮 + 快捷符号 ===== */
+.card-foot{flex-wrap:wrap;gap:8px;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.comment-btn{font-size:13px;font-weight:600;color:#C2681A;background:#FFF9F3;border:1px dashed #FFC79A;border-radius:9px;padding:7px 14px;line-height:1.3}
+.comment-btn:hover{background:#FFF1E3;border-color:#FFB877;color:#E86300}
+.comment-btn.has-comments{background:#FFF1E3;border-style:solid;border-color:#FFB877;color:#E86300}
+.quick-bar{display:flex;align-items:center;gap:6px;margin-left:auto}
+.quick-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:14.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:.15s}
+.quick-btn:hover{border-color:#FFB877;background:#FFF3E8;transform:translateY(-1px)}
+.quick-btn:active{transform:scale(.94)}
+
+/* 弹层里的建议 */
+.quick-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.quick-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #FFD3A8;background:#FFF9F3;color:#C2681A;border-radius:20px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit}
+.quick-pill span{font-size:16.5px;line-height:1}
+.quick-pill:hover{background:#FFF0E2;border-color:#FFB877;color:#E86300}
+.comment-item{font-size:13px}
+.comment-item b{font-size:12px}
+.comment-item.emoji-only p{font-size:18.5px;line-height:1.25;margin-top:2px}
+.comment-compose textarea{min-height:104px;font-size:14px;padding:11px 13px;line-height:1.65}
+.comment-compose .btn{padding:11px 18px;font-size:13px}
+.comment-list{max-height:36vh}
+
+@media(max-width:560px){
+  .quick-bar{width:100%;margin-left:0;justify-content:flex-start}
+  .quick-btn{width:34px;height:34px;font-size:15.5px}
+}
+
+/* ===== 层级重排：项目之间明显分区，今日其他工作与之并列 ===== */
+/* 项目区外框 = 浅色底槽，里面的白卡一眼看出是两条独立项目 */
+.proj-group{background:#FBF8F3;border:1px solid #F0E6D9;border-radius:12px;padding:10px 10px 2px;margin:8px 0 12px;border-left:1px solid #F0E6D9}
+.proj-group .sp-wrap-title{margin:0 0 8px;padding-left:0}
+.stream-proj{background:#fff;border:1px solid #F0D3AF;border-left:3px solid #FF7A15;border-radius:10px;padding:10px 12px;margin:0 0 6px;box-shadow:0 2px 7px rgba(150,100,50,.09)}
+.stream-proj:last-child{margin-bottom:8px}
+.stream-proj.folded{padding-bottom:10px}
+
+/* 今日其他工作：与项目卡同级、同字号 */
+.daily-card{background:#fff;border:1px solid #E9E1D8;border-left:3px solid #C9BCAE;border-radius:10px;padding:10px 12px;margin-top:10px;margin-bottom:8px;box-shadow:0 1px 3px rgba(140,95,45,.05)}
+.dc-badge{background:#EFE8E0;color:#7a6a5c}
+.dc-text{font-size:13px;line-height:1.65;margin:7px 0 0;color:var(--ink);white-space:pre-wrap;word-break:break-word;font-weight:400}
+
+/* 事项底部的操作条：提建议 + 快捷符号（小尺寸，不占高度） */
+.item-act{display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:8px;border-top:1px dashed #EFE6DC;flex-wrap:wrap}
+.mini-suggest{border:1px solid #FFD3A8;background:#FFF9F3;color:#C2681A;border-radius:8px;font-size:11px;font-weight:600;padding:4px 10px;cursor:pointer;font-family:inherit;transition:.15s;line-height:1.5}
+.mini-suggest:hover{background:#FFF0E2;border-color:#FFB877}
+.mini-suggest.has{background:#FFF0E2;border-color:#FFB877;color:#E86300}
+.item-act .quick-bar{margin-left:auto;gap:5px}
+.item-act .quick-btn{width:26px;height:26px;font-size:12px;border-color:#EFE6DC}
+
+/* 建议：紧凑一行，不再大块占面积 */
+.cmt-wrap{margin-top:8px;padding-left:9px;border-left:2px solid #FFE0C4;display:flex;flex-direction:column;gap:4px}
+.cmt-line{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.5;color:#5f4f42;background:#FDF7F1;border-radius:6px;padding:3px 8px}
+.cl-who{flex:none;color:#B85A0C;font-size:10.5px;font-weight:600;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-target{flex:none;font-size:9px;color:#8a7a6c;background:#EFE8E0;border-radius:4px;padding:0 5px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cl-body{flex:1;min-width:0;word-break:break-word}
+.cl-body.emo{font-size:14px;line-height:1.2}
+.cl-time{flex:none;font-size:9px;color:#b3a396}
+.cl-like{flex:none;border:1px solid #EFE6DC;background:#fff;color:#8a7a6c;border-radius:20px;font-size:9.5px;padding:0 7px;height:19px;line-height:17px;cursor:pointer;min-width:26px;font-family:inherit}
+.cl-like.liked{background:#FFF0E2;border-color:#FFB877;color:#E86300;font-weight:700}
+.cmt-more{border:0;background:none;color:#C2681A;font-size:10.5px;padding:3px 0 0;cursor:pointer;text-align:left;font-family:inherit}
+.comment-list .cmt-line{font-size:12px;padding:6px 9px;gap:8px;background:#FBF6F0}
+.comment-list .cmt-wrap{border-left:0;padding-left:0;gap:6px}
+@media(max-width:560px){
+  .item-act .quick-bar{width:auto;margin-left:auto}
+  .item-act .quick-btn{width:26px;height:26px;font-size:12px}
+}
+
+/* ===== 建议区移出卡片（大括号只包项目本身） ===== */
+.stream-proj{margin:0 0 6px}
+.daily-card{margin:0 0 6px}
+.proj-cmt{padding:0 3px;margin:0 0 12px}
+.proj-cmt .cmt-wrap{margin:4px 0 0;border-left:2px solid #F1DFC8;padding-left:8px}
+.proj-cmt .item-act{border-top:0;padding-top:0;margin-top:7px}
+.daily-group{margin-top:10px}
+.daily-group .sp-wrap-title{margin:0 0 7px}
+.daily-title{background:none;border:0}
+
+/* ===== 建议的回复 ===== */
+.cl-reply{flex:none;border:0;background:none;color:#B85A0C;font-size:10px;padding:0 2px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:2px}
+.cl-reply:hover{color:#E86300}
+.cmt-replies{margin:3px 0 0 12px;display:flex;flex-direction:column;gap:3px;border-left:2px solid #F3E3D2;padding-left:8px}
+.cmt-reply{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#6b5a4b;line-height:1.5;background:#FAF4ED;border-radius:5px;padding:2px 7px}
+.cmt-reply b{color:#8a6b52;font-weight:600;flex:none;font-size:10px}
+.rp-to{flex:none;color:#b3a396;font-size:9.5px}
+.rp-body{flex:1;min-width:0;word-break:break-word}
+.reply-box{display:flex;gap:6px;align-items:flex-end;margin:5px 0 3px}
+.reply-box textarea{flex:1;border:1px solid #FFD3A8;border-radius:8px;padding:6px 9px;font-size:11.5px;resize:none;outline:none;font-family:inherit;line-height:1.5;background:#fff}
+.reply-box textarea:focus{border-color:#FF7A15;box-shadow:0 0 0 3px #FFF2E6}
+.reply-box .btn{flex:none;padding:6px 12px;font-size:11px}
+
+/* ===== 我的今日其他工作：条目列表 ===== */
+.my-day-items{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.day-item{display:flex;align-items:flex-start;gap:8px;background:#FBF7F2;border:1px solid #EFE4D8;border-radius:9px;padding:8px 10px}
+.di-idx{flex:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#FF6200,#FF8922);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.di-text{flex:1;min-width:0;font-size:12.5px;line-height:1.6;word-break:break-word;white-space:pre-wrap}
+.di-del{flex:none;border:0;background:none;color:#c9bbad;font-size:12px;padding:2px 5px;cursor:pointer;line-height:1}
+.di-del:hover{color:#c25b5b}
+
+/* 去掉项目区外面那层「大括号」，项目卡自己成块，建议条贴在卡片下边 */
+.proj-group{background:none;border:0;border-radius:0;padding:0;margin:6px 0 2px;border-left:0}
+.proj-group .sp-wrap-title{margin:0 0 9px;padding-left:0}
+
+/* ===== 数据同步提示条（后端调整时前端照常用） ===== */
+.data-banner{display:flex;align-items:center;gap:10px;justify-content:center;background:#FFF6E9;border-bottom:1px solid #FFE0BE;color:#B85A0C;font-size:11.5px;padding:7px 14px;line-height:1.4}
+.data-banner button{border:1px solid #FFC48C;background:#fff;color:#E86300;border-radius:6px;padding:2px 9px;font-size:11px;font-family:inherit;flex:none}
+
+/* ===== 建议入口：永远可见 ===== */
+.mini-suggest{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border:1px solid #FFB877;background:#FFF1E3;color:#D9640A;border-radius:20px;font-size:12px;font-weight:700;padding:5px 13px;cursor:pointer;font-family:inherit;line-height:1.4;box-shadow:0 1px 2px rgba(255,122,21,.12);transition:.15s}
+.mini-suggest:hover{background:#FFE6CE;border-color:#FF9A45}
+.mini-suggest.has{background:#FF7A15;border-color:#FF7A15;color:#fff;box-shadow:0 2px 6px rgba(255,122,21,.28)}
+.mini-suggest.ghost{border-style:dashed;background:#fff;color:#9b8a7b;font-weight:600;box-shadow:none}
+.mini-suggest.ghost.has{border-style:solid;border-color:#FFC48C;background:#FFF6E9;color:#D9640A}
+.item-act.own{padding-top:7px}
+.act-hint{font-size:10px;color:#b3a396}
+
+/* ===== 分享到群 ===== */
+.share-qr{display:flex;gap:14px;align-items:center;background:#FBF7F2;border:1px solid #EFE4D8;border-radius:12px;padding:12px;margin:0 0 14px}
+.share-qr img{width:112px;height:112px;flex:none;border-radius:8px;background:#fff;padding:4px;border:1px solid #EFE4D8}
+.share-qr-txt{min-width:0}
+.share-qr-txt b{display:block;font-size:13px;margin-bottom:4px}
+.share-qr-txt p{margin:0 0 4px;font-size:11.5px;color:#6b5a4b;line-height:1.5}
+.share-qr-txt .tip{font-size:10.5px;color:#a2937f}
+.share-steps{display:flex;flex-direction:column;gap:10px;margin:0 0 16px}
+.ss-item{display:flex;gap:10px;align-items:flex-start}
+.ss-item i{flex:none;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#FF6200,#FF8922);color:#fff;font-size:10.5px;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ss-item b{display:block;font-size:12.5px;line-height:1.5}
+.ss-item span{display:block;font-size:11px;color:#8a7f75;line-height:1.5}
+.share-actions{display:flex;gap:10px}
+.share-actions .btn{flex:1}
+.btn-plain{background:#F5F0EA;color:#6b5a4b;border:1px solid #E6DACB}
+.btn-plain:hover{background:#EFE7DC}
+.share-note{font-size:10.5px;color:#a2937f;line-height:1.6;margin:12px 0 0}
+@media(max-width:560px){
+  .share-qr{flex-direction:row}
+  .share-qr img{width:96px;height:96px}
+  .share-actions{flex-wrap:wrap}
+}
+
+/* 今日其他工作：卡片内不再重复标签，时间贴右上，正文紧跟 */
+.daily-card .sp-top{margin-bottom:0;line-height:1.2}
+.daily-card .dc-text{margin-top:3px}
+
+/* ===== 身份：已保存收成一行，点「修改」再展开 ===== */
+.id-saved{display:flex;align-items:center;gap:9px}
+.id-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#FF6200,#FF8922);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.id-name{font-size:14px;font-weight:600;color:var(--ink)}
+.id-role{font-size:11px;color:#a2713f;background:#fff;border:1px solid #FFD9B8;border-radius:4px;padding:1px 7px;flex:none}
+.id-edit{margin-left:auto;border:1px solid #FFC48C;background:#fff;color:#E86300;border-radius:8px;padding:5px 14px;font-size:12px;font-family:inherit;cursor:pointer;flex:none}
+.id-edit:hover{background:#FFF6E9}
+.id-row[hidden],.id-saved[hidden]{display:none !important}
+.identity-panel input,.identity-panel select{scroll-margin-top:96px}
+
+/* ==================================================================
+   v11 改版：字更大 / 卡片不再左侧留白 / 项目一眼可分 / 可见范围 / 日期选择
+   ================================================================== */
+
+/* ---- 1. 字号整体上调（原来是给年轻人看的尺寸） ---- */
+body{font-size:15px;line-height:1.65}
+.brand-text b{font-size:14.5px}
+.brand-text small{font-size:10px}
+.hero h1{font-size:22px}
+.hero p{font-size:13px}
+.hero-date{font-size:12px}
+.ring-label b{font-size:16.5px}
+.ring-label small{font-size:10px}
+.stat b{font-size:18.5px}
+.stat small{font-size:11px}
+.tab{font-size:14.5px;padding:12px 4px}
+.stream-title{font-size:16.5px}
+.stream-hint{font-size:11.5px}
+.member small{font-size:11px}
+.panel-head b{font-size:15px}
+.panel-head span{font-size:11.5px}
+.field label{font-size:14px}
+.tip{font-size:11.5px}
+.card-name{font-size:15.5px}
+.card-time{font-size:11.5px}
+.role-tag{font-size:10px;padding:2px 8px}
+.sp-wrap-title{font-size:11.5px}
+.sp-badge{font-size:10px;padding:2px 8px}
+.sp-title{font-size:15px}
+.sp-today{font-size:13.5px;padding:8px 10px}
+.sp-today .sp-today-tag{font-size:9.5px;padding:2px 6px}
+.plan-dates{font-size:11.5px}
+.sp-pct,.proj-pct{font-size:11.5px}
+.proj-timeline .pt-toggle{font-size:11.5px}
+.tl-item{font-size:13px}
+.tl-date{font-size:10.5px;padding:2px 7px}
+.dc-text{font-size:14.5px}
+.mini-suggest{font-size:13.5px;padding:6px 14px}
+.act-hint{font-size:11px}
+.cmt-line{font-size:12.5px;padding:5px 9px}
+.cl-who{font-size:11.5px;max-width:88px}
+.cl-target{font-size:10px}
+.cl-time{font-size:10px}
+.cl-like{font-size:10.5px;height:23px;min-width:30px}
+.cl-reply{font-size:11px}
+.cmt-more{font-size:11.5px}
+.cmt-reply{font-size:11.5px;padding:3px 8px}
+.cmt-reply b{font-size:11px}
+.proj-fold{font-size:10.5px;padding:3px 9px}
+.sec-desc{font-size:11.5px}
+.work-section-head b{font-size:14.5px}
+.proj-title{font-size:14.5px}
+.proj-status{font-size:10px}
+.proj-meta{font-size:11.5px}
+.proj-latest{font-size:12.5px}
+.proj-today{font-size:10.5px}
+.proj-tools button{font-size:11.5px;padding:6px 11px}
+.proj-edit-badge{font-size:10.5px}
+.day-item .di-text{font-size:14px}
+.di-idx{width:20px;height:20px;font-size:11px}
+.h-date{font-size:11px}
+.h-date b{font-size:15.5px}
+.h-body b{font-size:13.5px}
+.h-body p{font-size:13px}
+.h-body .h-comment{font-size:12px}
+.cal-head{font-size:11px}
+.cal-day{height:38px;font-size:13px}
+.sheet-head b{font-size:15.5px}
+.sheet-desc{font-size:13px}
+.comment-compose textarea{font-size:14.5px}
+.comment-list .cmt-line{font-size:13px}
+.quick-pill{font-size:14px;padding:8px 15px}
+.tips-panel p{font-size:12.5px}
+.install-intro{font-size:12.5px}
+.guide-block p{font-size:11.5px}
+.ss-item b{font-size:13px}
+.ss-item span{font-size:11.5px}
+.bn{font-size:11px}
+
+/* ---- 2. 员工卡：头像回到标题行，左侧那一条空白还给内容 ---- */
+.card{padding:13px 14px 14px;border-radius:14px}
+.card .avatar{position:static;left:auto;top:auto;width:36px;height:36px;font-size:13.5px;margin:0}
+.card-head{gap:9px}
+.stream::before{display:none}
+.card-progress{font-size:14.5px}
+
+/* ---- 3. 分层：每个项目是一块独立的东西，编号 + 彩色竖条 + 更大间距 ---- */
+.stream-proj{
+  border-left:4px solid var(--pc,#FF7A15);
+  border-radius:12px;padding:12px 13px;margin:0 0 8px;
+  box-shadow:0 2px 8px rgba(150,100,50,.1);
+}
+.proj-cmt{margin:0 0 18px}
+.proj-group{margin:8px 0 0}
+.sp-top{gap:9px;align-items:center}
+.sp-num{
+  flex:none;width:25px;height:25px;border-radius:50%;
+  background:var(--pc,#FF7A15);color:#fff;font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1;
+}
+.sp-num.gray{background:#B4A79A}
+.sp-top .sp-title{flex:1;min-width:0;line-height:1.35}
+.sp-proj-progress{margin-top:10px}
+
+/* 今日其他工作：灰条 + 序号，与橙色项目卡明显不同类 */
+.daily-card{
+  border-left:4px solid #C9BCAE;border-radius:12px;padding:11px 13px;margin:0 0 8px;
+  box-shadow:0 1px 4px rgba(140,95,45,.06);
+}
+.daily-group{margin-top:14px}
+.dc-top{display:flex;align-items:center;gap:9px}
+.dc-num{
+  flex:none;width:23px;height:23px;border-radius:50%;background:#D9CFC3;color:#6B5A4B;
+  font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1;
+}
+.daily-card .dc-text{margin-top:6px}
+
+/* ---- 4. 可见范围 ---- */
+.vis-pick{display:flex;flex-wrap:wrap;gap:7px}
+.vis-chip{
+  border:1px solid #E6DACB;background:#fff;border-radius:20px;padding:6px 14px;
+  font-size:12.5px;color:#6b5a4b;font-family:inherit;cursor:pointer;line-height:1.4;transition:.15s;
+}
+.vis-chip:hover{background:#FBF7F2}
+.vis-chip.on{background:#FF7A15;border-color:#FF7A15;color:#fff;font-weight:600}
+.vis-chip.all{border-style:dashed;font-weight:600}
+.vis-chip.all.on{background:#2B2723;border-color:#2B2723;border-style:solid}
+.vis-tag{
+  display:inline-block;font-size:10.5px;color:#8a6b4d;background:#F3EDE5;
+  border-radius:5px;padding:1px 7px;margin-left:4px;white-space:nowrap;
+}
+
+/* ---- 5. 身份：确定按钮 + 名单点选 ---- */
+.id-act{display:flex;align-items:center;gap:11px;margin-top:12px;flex-wrap:wrap}
+.id-act .btn{padding:9px 24px;font-size:14px;border-radius:9px}
+.id-pick-wrap{margin-top:14px;border-top:1px dashed #FFDCBB;padding-top:12px}
+.id-pick-title{font-size:11.5px;color:#a2713f;margin-bottom:9px;line-height:1.5}
+.id-pick{display:flex;flex-wrap:wrap;gap:7px}
+.id-chip{
+  border:1px solid #FFD9B8;background:#fff;border-radius:20px;padding:6px 15px;
+  font-size:13.5px;color:#8a5a2b;font-family:inherit;cursor:pointer;transition:.15s;line-height:1.4;
+}
+.id-chip:hover{background:#FFF0E2;border-color:#FFB877}
+.id-chip.on{background:#FF7A15;border-color:#FF7A15;color:#fff;font-weight:600}
+
+/* ---- 6. 时间选择：自己画，带「确定」 ---- */
+.dt-btn{
+  width:100%;text-align:left;position:relative;border:1px solid var(--line);border-radius:9px;
+  padding:11px 34px 11px 13px;background:#fbfcfd;font-size:14.5px;font-family:inherit;cursor:pointer;transition:.15s;
+}
+.dt-btn::after{content:"▾";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:#a08a75;font-size:11px}
+.dt-btn:active{background:#FFF6EC}
+.dt-btn.unset{color:#a8b5bf}
+.dt-btn.set{color:var(--ink);font-weight:600}
+.dt-sheet{max-width:430px}
+.dt-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.dt-head b{font-size:15.5px}
+.dt-nav{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;
+  font-size:17.5px;line-height:1;color:#6b5a4b;cursor:pointer;font-family:inherit;
+}
+.dt-nav:hover{background:#FFF6EC;border-color:#FFD3A8}
+.dt-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.dt-week span{text-align:center;font-size:11.5px;color:var(--muted);padding:2px 0}
+.dt-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dt-day{
+  height:40px;display:flex;align-items:center;justify-content:center;border-radius:9px;
+  font-size:14.5px;font-family:inherit;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink);
+}
+.dt-day:hover{background:#FFF2E6}
+.dt-day.today{border-color:#FFC48C;color:#E86300;font-weight:700}
+.dt-day.sel{background:linear-gradient(135deg,#FF6200,#FF8922);color:#fff;font-weight:700}
+.dt-day.blank{visibility:hidden;cursor:default}
+.dt-quick{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 0}
+.dt-quick button{
+  border:1px solid #FFD3A8;background:#FFF9F3;color:#C2681A;border-radius:20px;
+  padding:6px 14px;font-size:12.5px;font-family:inherit;cursor:pointer;
+}
+.dt-quick button:hover{background:#FFF0E2;border-color:#FFB877}
+.dt-actions{display:flex;gap:10px;margin-top:18px}
+.dt-actions .btn{flex:1;padding:13px;font-size:14.5px}
+
+/* ---- 7. 手机端再放大一档（这一版就是给看不清的人用的） ---- */
+@media(max-width:560px){
+  body{font-size:15.5px}
+  .card-name{font-size:16px}
+  .sp-title{font-size:15.5px}
+  .dc-text{font-size:15px}
+  .sp-today{font-size:14px}
+  .cmt-line{font-size:13px}
+  .plan-dates{font-size:12px}
+  .tl-item{font-size:13.5px}
+  .mini-suggest{font-size:14px;padding:7px 15px}
+  .hero h1{font-size:21px}
+  .tab{font-size:15px}
+  .card{padding:13px 13px 14px}
+  .stream-proj{padding:12px 12px}
+  .proj-cmt{margin-bottom:20px}
+}
+
+/* ---- 可见范围小标签的排版 ---- */
+.sp-vis{margin-top:7px}
+.sp-top + .sp-vis{margin-top:5px}
+.proj-item{border-left-color:var(--pc,#FF7A15)}
+.proj-item.done{border-left-color:#B4A79A}
+.proj-row .sp-num{margin-top:1px}
+.vis-empty{font-size:11.5px;color:#a8a096;line-height:1.6;align-self:center}
+
+/* 顶栏在窄屏不要挤掉标题 */
+@media(max-width:560px){
+  .top-actions .btn-sm{padding:6px 10px;font-size:11.5px}
+  .brand-text b{font-size:14.5px}
+  .topbar{gap:8px}
+}
+@media(max-width:420px){
+  .brand-text small{display:none}
+}
+
+/* ===== 今日其他工作：每条可改可删 ===== */
+.day-item{align-items:flex-start}
+.di-tools{flex:none;display:flex;align-items:center;gap:6px}
+.di-edit{
+  border:1px solid #FFD3A8;background:#FFF9F3;color:#C2681A;border-radius:7px;
+  font-size:12px;font-family:inherit;padding:3px 11px;cursor:pointer;line-height:1.5;
+}
+.di-edit:hover{background:#FFF0E2;border-color:#FFB877}
+.day-item.editing{background:#FFFBF6;border-color:#FFC48C;flex-wrap:wrap}
+.di-input{
+  flex:1;min-width:0;border:1px solid #FFC48C;border-radius:8px;padding:8px 10px;
+  font-size:14.5px;font-family:inherit;line-height:1.6;resize:vertical;outline:none;background:#fff;
+}
+.di-input:focus{box-shadow:0 0 0 3px #FFF2E6}
+.di-acts{display:flex;gap:8px;width:100%;padding-left:28px;margin-top:2px}
+.di-save{
+  border:0;background:linear-gradient(135deg,#FF6200,#FF8922);color:#fff;border-radius:8px;
+  font-size:13px;font-family:inherit;font-weight:600;padding:7px 20px;cursor:pointer;
+}
+.di-cancel{
+  border:1px solid #E6DACB;background:#fff;color:#6b5a4b;border-radius:8px;
+  font-size:13px;font-family:inherit;padding:7px 16px;cursor:pointer;
+}
+.di-del{font-size:14px;padding:2px 6px}
+
+/* ==================================================================
+   v12：身份「确定」与姓名同行 / 版本标识
+   ================================================================== */
+.identity-panel .id-row{display:grid;grid-template-columns:1.25fr .85fr auto;gap:12px;align-items:end}
+.id-confirm{height:44px;padding:0 26px;font-size:14.5px;border-radius:9px;white-space:nowrap;line-height:1}
+@media(max-width:560px){
+  .identity-panel .id-row{grid-template-columns:1fr 1fr;gap:10px}
+  .id-confirm{grid-column:1 / -1;width:100%;height:auto;padding:12px 0;font-size:14.5px}
+}
+.ver-line{
+  text-align:center;font-size:10.5px;color:#b7a998;
+  margin:10px 0 14px;letter-spacing:.2px;
+}
+
+/* ==================================================================
+   v13：区块标识条（持续中的项目 / 今日其他工作）+ 每个项目独立淡底色
+   ================================================================== */
+.sec-band{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 12px;border-radius:11px;margin:2px 0 12px;line-height:1.2;
+}
+.sec-band .sb-ico{
+  flex:none;width:24px;height:24px;border-radius:7px;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;
+}
+.sec-band b{font-size:15.5px;font-weight:800;letter-spacing:.2px}
+.sec-band .sb-count{
+  margin-left:auto;font-size:12px;font-weight:700;background:#fff;
+  border-radius:20px;padding:3px 11px;box-shadow:0 1px 3px rgba(120,80,40,.12);
+}
+.sec-band-proj{background:linear-gradient(90deg,#FFE6CB,#FFF7EF);border:1px solid #FFD3A8;color:#B04F08}
+.sec-band-proj .sb-ico{background:linear-gradient(135deg,#FF6A00,#FF9B45)}
+.sec-band-daily{background:linear-gradient(90deg,#EDE7DF,#F8F5F1);border:1px solid #E1D7C8;color:#584A3C}
+.sec-band-daily .sb-ico{background:linear-gradient(135deg,#9C8B77,#B7A690)}
+.sec-band-daily .sb-count{color:#6b5a4b}
+
+/* 每个项目 = 一块淡底色（颜色跟随项目色）+ 里面白色卡片，项目之间自然分开 */
+.proj-unit{
+  background:var(--pcs,#FFF7F0);
+  border:1px solid rgba(120,90,60,.07);
+  border-radius:14px;padding:9px 9px 4px;margin:0 0 16px;
+}
+.proj-unit:last-child{margin-bottom:2px}
+.proj-unit .stream-proj{background:#fff;margin:0;box-shadow:0 2px 8px rgba(120,80,40,.07)}
+.proj-unit .proj-cmt{margin:8px 0 4px;padding:0 4px}
+.proj-unit .proj-cmt .cmt-wrap{border-left-color:rgba(120,90,60,.16)}
+
+@media(max-width:560px){
+  .sec-band{font-size:15.5px;padding:9px 11px;gap:8px}
+  .sec-band b{font-size:16px}
+  .proj-unit{padding:8px 8px 3px;margin-bottom:14px;border-radius:13px}
+}
+
+/* 「我的填写」两个区块标题，与首页标识条统一 */
+.panel .work-section-head{
+  background:linear-gradient(90deg,#FFE6CB,#FFF7EF);
+  border:1px solid #FFD3A8;border-radius:11px;
+  padding:10px 12px;margin:0 0 12px;
+}
+.panel .work-section-head b{font-size:15.5px;font-weight:800;color:#B04F08}
+.panel .daily-section .work-section-head{
+  background:linear-gradient(90deg,#EDE7DF,#F8F5F1);border-color:#E1D7C8;
+}
+.panel .daily-section .work-section-head b{color:#584A3C}
+.panel .work-section-head .sec-desc{color:#8a6b4d;margin-top:6px;line-height:1.5}
+.panel .daily-section .work-section-head .sec-desc{color:#75665a}
+@media(max-width:560px){
+  .panel .work-section-head b{font-size:16px}
+}
+
+/* ==================================================================
+   v16：姓名右移到行尾，分类标识（持续中的项目 / 今日其他工作）上移到同一行
+   视觉逻辑：浅灰底姓名条 = 这个人；小号淡色标识 = 这个人名下的一项分类
+   ================================================================== */
+.card-head{
+  display:flex;align-items:center;gap:9px;
+  background:linear-gradient(90deg,#F2EBE1,#FCF9F4);
+  border:1px solid #E7DBCB;border-left:3px solid #BCA88E;border-radius:12px;
+  padding:9px 11px;margin:0 0 12px;
+}
+.card-id{margin-left:auto;display:flex;align-items:center;gap:7px;min-width:0}
+.card-id .card-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-id .card-time{white-space:nowrap}
+
+/* 行内小标识：比原来整条色带小一号，重心明显低于姓名 */
+.hd-chip,.hd-chip-blk{display:inline-flex;flex:none;min-width:0;margin:0}
+.card-head .sec-band,.hd-chip-blk .sec-band{
+  margin:0;padding:5px 9px;gap:6px;border-radius:9px;box-shadow:none;
+}
+.card-head .sec-band b,.hd-chip-blk .sec-band b{font-size:12px;font-weight:800;letter-spacing:0}
+.card-head .sec-band .sb-ico,.hd-chip-blk .sec-band .sb-ico{
+  width:18px;height:18px;border-radius:5px;font-size:10px;
+}
+.card-head .sec-band .sb-count,.hd-chip-blk .sec-band .sb-count{
+  font-size:10.5px;font-weight:700;padding:1px 7px;margin-left:1px;box-shadow:none;
+}
+.hd-chip-blk{margin:0 0 9px}
+
+@media(max-width:560px){
+  .card-head{gap:7px;padding:7px 9px;margin-bottom:10px;border-radius:10px}
+  .card-head .sec-band,.hd-chip-blk .sec-band{padding:4px 7px;gap:5px;border-radius:8px}
+  .card-head .sec-band b,.hd-chip-blk .sec-band b{font-size:11px}
+  .card-head .sec-band .sb-ico,.hd-chip-blk .sec-band .sb-ico{width:16px;height:16px;font-size:9px;border-radius:4px}
+  .card-head .sec-band .sb-count,.hd-chip-blk .sec-band .sb-count{font-size:10px;padding:1px 6px}
+  .card-id{gap:6px}
+  .card-head .avatar{width:30px;height:30px;font-size:12px}
+  .card-head .card-name{font-size:15px}
+  .card-head .card-time{font-size:10px}
+}
+
+/* 姓名条不换行：标识在左、姓名在右，同一水平线 */
+.card-head{flex-wrap:nowrap}
+
+/* 窄屏：时间只留「14:30」，把宽度让给姓名和标识，保证同一行放得下 */
+@media(max-width:560px){
+  .card-head{padding:7px 8px}
+  .card-head .ct-suf{display:none}
+  .card-head .card-time{font-size:10.5px;color:#a2968a}
+}
+
+/* 姓名条 = 这个人的顶层；项目/今日工作是它下面的分类，标识做成浅底描边的小胶囊 */
+.card-head .sec-band-proj,.hd-chip-blk .sec-band-proj{background:#fff;border:1px solid #F2C08A}
+.card-head .sec-band-daily,.hd-chip-blk .sec-band-daily{background:#fff;border:1px solid #D9CAB6}
+.card.mine .card-head{border-left-color:#FF8A2B;background:linear-gradient(90deg,#FBEEDF,#FFFCF8)}
+
+/* ==================================================================
+   v17：姓名单独一行；「① 持续中的项目」另起一行做分类行
+   ================================================================== */
+.proj-band{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 11px;margin:0 0 10px;
+  background:linear-gradient(90deg,#FFF1E1,#FFF9F3);
+  border:1px solid #F2D4B2;border-radius:10px;
+}
+.proj-band .pb-ico{
+  flex:none;width:20px;height:20px;border-radius:6px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#FF6A00,#FF9B45);color:#fff;
+  font-size:11px;font-weight:700;line-height:1;
+}
+.proj-band b{font-size:14px;font-weight:800;color:#B04F08;letter-spacing:.2px}
+.proj-band .pb-count{
+  margin-left:auto;font-size:10.5px;font-weight:700;color:#B04F08;
+  background:#fff;border:1px solid #F5D6B4;border-radius:20px;padding:1px 9px;
+}
+/* 姓名条里不再放分类标识，姓名单独占一行 */
+.card-head{gap:9px}
+@media(max-width:560px){
+  .proj-band{padding:6px 9px;margin-bottom:9px;border-radius:9px;gap:7px}
+  .proj-band b{font-size:13.5px}
+  .proj-band .pb-ico{width:18px;height:18px;font-size:10px;border-radius:5px}
+}
+
+/* 姓名条左侧：这个人今天共有几项工作 */
+.hd-sum{font-size:11.5px;color:#9c8b78;letter-spacing:.2px;white-space:nowrap}
+@media(max-width:560px){.hd-sum{font-size:11px}}
+
+/* ==================================================================
+   v18：按用户草图重构
+   · 头一行 = 左边「① 持续中的项目 共N项」分类框 + 右边姓名胶囊
+   · 分类框下用连线（树状）挂住它的每一条工作，一眼看出是 N 项
+   ================================================================== */
+.card-head{
+  background:none;border:0;border-radius:0;padding:0;
+  margin:0 0 12px;gap:8px;justify-content:space-between;
+}
+.cat-box{
+  display:inline-flex;align-items:center;gap:7px;min-width:0;
+  background:#FFF6EC;border:1.5px solid #FFC48C;border-radius:12px;
+  padding:8px 12px;
+}
+.cat-box .cb-ico{
+  flex:none;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,#FF6A00,#FFA04A);color:#fff;
+  font-size:12px;font-weight:700;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.cat-box b{font-size:15px;font-weight:800;color:#E86300;white-space:nowrap;letter-spacing:.2px}
+.cat-box .cb-n{font-size:11px;color:#9c8b78;white-space:nowrap}
+.cat-daily{background:#F8F3EC;border-color:#E0D3C0}
+.cat-daily b{color:#6b5a4b}
+.cat-daily .cb-ico{background:linear-gradient(135deg,#9C8B77,#BCAA92)}
+
+/* 姓名：白色胶囊 + 淡橙描边 */
+.card-head .card-id{
+  background:#fff;border:1px solid #FFD9B8;border-radius:999px;
+  padding:4px 11px 4px 4px;gap:7px;flex:none;
+}
+.card-head .card-id .avatar{width:32px;height:32px;font-size:12.5px}
+
+/* 树状连线：从分类框垂下来，连到每一条工作 */
+.rail{position:relative;padding-left:22px;margin:0}
+.rail::before{
+  content:'';position:absolute;left:7px;top:-12px;bottom:16px;width:2px;
+  background:linear-gradient(#FFCB9E,#FFDFC6);border-radius:2px;
+}
+.rail-daily::before{background:linear-gradient(#DCCBB6,#EEE3D5)}
+.proj-unit,.daily-card{position:relative}
+.rail > .proj-unit::before,.rail > .daily-card::before{
+  content:'';position:absolute;left:-15px;top:24px;width:15px;height:2px;
+  background:#FFD3A6;border-radius:2px;
+}
+.rail-daily > .daily-card::before{background:#E2D4C2}
+.proj-unit{margin-bottom:14px}
+.rail > *:last-child{margin-bottom:0}
+
+@media(max-width:560px){
+  .card-head{gap:6px;margin-bottom:10px}
+  .cat-box{padding:5px 8px;gap:5px;border-radius:10px;border-width:1.5px}
+  .cat-box .cb-ico{width:18px;height:18px;font-size:10px}
+  .cat-box b{font-size:13.5px}
+  .cat-box .cb-n{font-size:10px}
+  .card-head .card-id{padding:3px 8px 3px 3px;gap:5px}
+  .card-head .card-id .avatar{width:28px;height:28px;font-size:11.5px}
+  .card-head .card-name{font-size:14.5px}
+  .card-head .card-time.ct-tight{display:none}   /* 位置不够，让给分类框和姓名 */
+  .rail{padding-left:18px}
+  .rail::before{left:5px}
+  .rail > .proj-unit::before,.rail > .daily-card::before{left:-13px;width:13px;top:22px}
+}
+
+/* 第二个分类框（今日其他工作）单独一行，连线从它下面开始 */
+.cat-row{margin:2px 0 10px}
+
+/* ==================================================================
+   v19：去掉侧边整条竖线（不再占左右宽度），
+        只在「块与块之间的空隙」里画一小段竖线当纽带，
+        卡片直接吃满整行宽度。
+   ================================================================== */
+.rail{padding-left:0;margin-left:0}                 /* 不再为竖线留边距 */
+.rail::before{content:none}                          /* 删掉侧边长竖线 */
+.rail > .proj-unit::before,
+.rail > .daily-card::before{content:none}            /* 删掉横向小枝 */
+.rail-daily::before{content:none}
+
+/* 分类框字号加大（用户要求更醒目） */
+.cat-box{padding:9px 14px;gap:8px;border-radius:13px}
+.cat-box b{font-size:18px;letter-spacing:.3px}
+.cat-box .cb-n{font-size:12px}
+.cat-box .cb-ico{width:24px;height:24px;font-size:13px}
+
+/* 分类框与姓名之间留足空隙（不被挤到一起） */
+.card-head{gap:12px}
+
+/* —— 纽带：只出现在空隙里，宽度为 0 的占位，不影响排版 —— */
+.proj-group,.daily-group{position:relative}
+.proj-group > .proj-unit,
+.daily-group > .daily-card{position:relative}
+
+/* 分类框 ↓ 第一条工作 */
+.proj-group::before{
+  content:'';position:absolute;left:37px;top:-12px;width:3px;height:14px;
+  background:linear-gradient(#FFC188,#FF8A2B);border-radius:2px;
+}
+.daily-group::before{
+  content:'';position:absolute;left:27px;top:-14px;width:3px;height:16px;
+  background:linear-gradient(#DCCBB6,#C4B29B);border-radius:2px;
+}
+
+/* 项目 ↓ 下一个项目 */
+.proj-unit + .proj-unit::before{
+  content:'';position:absolute;left:37px;top:-14px;width:3px;height:16px;
+  background:linear-gradient(#FFC188,#FF8A2B);border-radius:2px;
+}
+
+@media(max-width:560px){
+  .cat-box{padding:6px 10px;gap:6px;border-radius:11px}
+  .cat-box b{font-size:15.5px}
+  .cat-box .cb-n{font-size:10.5px}
+  .cat-box .cb-ico{width:20px;height:20px;font-size:11px}
+  .card-head{gap:9px}
+  .proj-group::before,.proj-unit + .proj-unit::before{left:32px}
+  .daily-group::before{left:25px}
+}
+/* 超窄屏（≤374）再收一点，保证分类框和姓名能同一行放下 */
+@media(max-width:374px){
+  .cat-box b{font-size:14.5px}
+  .cat-box .cb-n{display:none}
+}
+
+/* ==================================================================
+   v20
+   · 去掉「我的」卡片头部那条橙色底带（连同露出来的圆角色块）
+   · 「今日其他工作」与上一块之间拉开距离
+   · 手机端左右留白收紧，把宽度让给内容
+   · 今日其他工作：序号与文字同一行
+   ================================================================== */
+.card.mine .card-head{background:none;border-left:0}
+.card-head{padding:0;border-radius:0}
+
+/* 分类与分类之间要透气 */
+.cat-row{margin:24px 0 12px}
+
+/* 今日其他工作：序号 + 文字同一行，时间靠右 */
+.daily-card .dc-top{align-items:flex-start;gap:8px}
+.daily-card .dc-text{flex:1;min-width:0;margin:2px 0 0;line-height:1.55}
+.daily-card .dc-num{margin-top:1px}
+.daily-card .dc-top .card-time{margin-left:auto;flex:none}
+.daily-card .dc-top .vis-tag{flex:none}
+
+/* 手机：左右两边少留一点，内容更宽 */
+@media(max-width:560px){
+  main{padding-left:9px;padding-right:9px}
+  .card{padding:11px 10px 12px;border-radius:12px}
+  .proj-unit{padding:5px 5px 2px;border-radius:11px}
+  .stream-proj{padding:11px 11px}
+  .daily-card{padding:10px 11px}
+  .cat-box{padding:6px 9px}
+  .proj-group::before,.proj-unit + .proj-unit::before{left:32px}
+  .daily-group::before{left:25px}
+}
+
+/* ==================================================================
+   v21
+   · 分类框去掉 ①② 序号圆圈，标题字号加大
+   · 「今日其他工作」分类条拉满宽度，与下面每条工作等宽
+   · 块间纽带在左右两侧对称出现
+   ================================================================== */
+.cat-box{padding:10px 15px;gap:9px}
+.cat-box b{font-size:21px;letter-spacing:.3px}
+.cat-box .cb-n{font-size:12.5px}
+
+/* 「今日其他工作」的分类条与下方每条工作一样宽 */
+.cat-row .cat-box{display:flex;width:100%;box-sizing:border-box}
+.cat-row .cat-box .cb-n{margin-left:auto}
+
+/* 右侧纽带：与左侧同款、同尺寸，只是镜像到右边 */
+.proj-group::after,
+.proj-unit + .proj-unit::after{
+  content:'';position:absolute;right:37px;top:-14px;width:3px;height:16px;
+  background:linear-gradient(#FFC188,#FF8A2B);border-radius:2px;
+}
+.proj-group::after{top:-12px;height:14px}
+.daily-group::after{
+  content:'';position:absolute;right:27px;top:-14px;width:3px;height:16px;
+  background:linear-gradient(#DCCBB6,#C4B29B);border-radius:2px;
+}
+
+@media(max-width:560px){
+  .cat-box{padding:7px 11px;gap:7px}
+  .cat-box b{font-size:18px}
+  .cat-box .cb-n{font-size:11px}
+  .proj-group::after,
+  .proj-unit + .proj-unit::after{right:32px}
+  .daily-group::after{right:25px}
+}
+@media(max-width:374px){
+  .cat-box b{font-size:16px}
+}
+
+/* ==================================================================
+   v22
+   · 去掉「今日进展」与「每日进展」里的同一条重复
+   · 时间进度条做得更明显（更粗、带凹槽、百分比做成小胶囊）
+   ================================================================== */
+/* 进度条：加粗 + 内凹轨道，一眼能看出走了多少 */
+.plan-track{
+  height:10px;background:#EFE1D1;border-radius:99px;overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(150,105,55,.18);
+}
+.plan-fill{
+  border-radius:99px;
+  background:linear-gradient(90deg,#FF6A0A,#FFA24C);
+  box-shadow:0 0 0 1px rgba(255,122,21,.18),0 1px 3px rgba(255,122,21,.32);
+}
+/* 百分比：橙色小胶囊，比灰字更醒目（提高特异度覆盖旧规则） */
+.sp-proj-progress .sp-pct,
+.proj-progress-row .proj-pct,
+.sp-pct,.proj-pct{
+  flex:none;font-size:11px;font-weight:800;color:#fff;letter-spacing:.2px;
+  background:linear-gradient(135deg,#FF7A15,#FF9C46);
+  border-radius:99px;padding:2px 8px;min-width:42px;text-align:center;
+  box-shadow:0 1px 3px rgba(255,122,21,.28);
+}
+.sp-proj-progress{gap:9px}
+.proj-progress-row{gap:9px}
+
+@media(max-width:560px){
+  .plan-track{height:9px}
+  .sp-proj-progress .sp-pct,
+  .proj-progress-row .proj-pct,
+  .sp-pct,.proj-pct{font-size:10.5px;min-width:40px;padding:2px 7px}
+}
+
+/* ==================================================================
+   v23
+   · 分类 ↔ 第一条之间的右侧竖杠去掉（它会吊在姓名下面，像多余的尾巴）
+     条目 ↔ 条目之间的左右竖杠保留
+   · 姓名加大
+   ================================================================== */
+.proj-group::after,.daily-group::after{content:none}
+
+.card-head .card-name{font-size:18px;letter-spacing:.2px}
+.card-head .card-id{padding:4px 12px 4px 4px;gap:8px}
+.card-head .card-id .avatar{width:34px;height:34px;font-size:13.5px}
+.card-head .me-tag{font-size:9.5px;padding:1px 6px}
+
+@media(max-width:560px){
+  .card-head .card-name{font-size:16.5px}
+  .card-head .card-id{padding:3px 9px 3px 3px;gap:6px}
+  .card-head .card-id .avatar{width:30px;height:30px;font-size:12px}
+}
+
+/* ==================================================================
+   通用 · 持续项目卡片：区分「今日进展」和「过往进展」
+   · 今日进展 → 白底实心卡片 + 橙色左竖条，标签在上、正文大一号，第一眼就看到
+   · 过往进展 → 灰化弱化（灰底日期章 / 灰胶囊折叠条），退成二级信息
+   ================================================================== */
+.stream-proj .sp-today{
+  display:block;
+  margin-top:10px;
+  padding:10px 12px 11px 13px;
+  background:#fff;
+  border:1px solid #FFDCC0;
+  border-left:4px solid #FF6A12;
+  border-radius:10px;
+  box-shadow:0 1px 4px rgba(255,106,18,.10);
+  color:#2b2320;
+  font-size:14.5px;
+  font-weight:500;
+  font-style:normal;
+  line-height:1.55;
+}
+.stream-proj .sp-today .sp-today-hd{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.stream-proj .sp-today .sp-today-tag{
+  flex:none;
+  font-size:10.5px;font-weight:700;letter-spacing:.3px;
+  color:#fff;background:#FF6A12;
+  border-radius:5px;padding:2px 8px;line-height:1.55;
+  margin-top:0;
+}
+.stream-proj .sp-today .sp-today-time{font-size:11px;color:#9a8a7c;font-weight:400}
+.stream-proj .sp-today .sp-today-text{word-break:break-word}
+
+/* 今日未填写：虚线空态，明显弱于有内容的实心卡片 */
+.stream-proj .sp-today.none{
+  background:#FAF7F4;
+  border:1px dashed #E7DDD3;
+  border-left:4px dashed #DED3C8;
+  box-shadow:none;
+  color:#a3968a;
+  font-weight:400;
+  font-style:normal;
+  font-size:13.5px;
+  padding:9px 12px 10px 13px;
+}
+.stream-proj .sp-today.none .sp-today-tag{background:#E9E1D8;color:#8a7c6e}
+
+/* 过往进展：退到二级信息 */
+.stream-proj .proj-timeline{
+  margin-top:12px;
+  border-top:1px solid #F0E6DC;
+  padding-top:9px;
+}
+.stream-proj .proj-timeline .pt-toggle{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;
+  border:1px solid #EDE3D9;
+  border-radius:20px;
+  background:#FBF8F5;
+  color:#8a7c6e;
+  font-size:11.5px;font-weight:600;
+}
+.stream-proj .proj-timeline .pt-toggle:hover{background:#F5EFE9;color:#6b5a4b}
+.stream-proj .tl-item{font-size:13px;color:#6b5a4b;margin-top:9px}
+.stream-proj .tl-date{
+  background:#EFEAE4;color:#8a7c6e;
+  font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;
+}
+.stream-proj .tl-item.today .tl-date{box-shadow:none}
+
+@media(max-width:560px){
+  .stream-proj .sp-today{font-size:15px}
+  .stream-proj .sp-today.none{font-size:14px}
+  .stream-proj .tl-item{font-size:13.5px}
+}
+
+/* ---- v33：通用「过往进展」弱化为二级信息（我的填写 / 今日流共用） ---- */
+.proj-timeline{margin-top:12px;border-top:1px solid #F0E6DC;padding-top:9px}
+.proj-timeline .pt-toggle{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 10px;
+  border:1px solid #EDE3D9;
+  border-radius:20px;
+  background:#FBF8F5;
+  color:#8a7c6e;
+  font-size:11.5px;font-weight:600;
+  line-height:1.6;
+}
+.proj-timeline .pt-toggle:hover{background:#F5EFE9;color:#6b5a4b}
+.tl-item{font-size:13px;color:#6b5a4b;margin-top:9px}
+.tl-date{
+  background:#EFEAE4;color:#8a7c6e;
+  font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;
+}
+.tl-item.today .tl-date{box-shadow:none}
+
+/* ---- v33：「我的填写」持续项目卡：今日进展做成主角卡片 ---- */
+.proj-item .pi-today{
+  margin-top:9px;
+  padding:10px 12px 11px 13px;
+  background:#fff;
+  border:1px solid #FFDCC0;
+  border-left:4px solid #FF6A12;
+  border-radius:10px;
+  box-shadow:0 1px 4px rgba(255,106,18,.10);
+}
+.proj-item .pi-today-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.proj-item .pi-today-tag{
+  font-size:10.5px;font-weight:700;letter-spacing:.3px;
+  color:#fff;background:#FF6A12;border-radius:5px;padding:2px 8px;line-height:1.55;
+}
+.proj-item .pi-today-hd .proj-today{margin-top:0;font-size:10px;padding:2px 8px}
+.proj-item .pi-today-time{font-size:11px;color:#9a8a7c;margin-left:auto;white-space:nowrap}
+.proj-item .pi-today-text{
+  margin-top:6px;
+  font-size:14.5px;font-weight:500;color:#2b2320;line-height:1.55;
+  word-break:break-word;
+}
+/* 今日未更新：虚线灰底，弱于「已更新」的实心白卡 */
+.proj-item .pi-today.none{
+  background:#FAF7F4;
+  border:1px dashed #E7DDD3;
+  border-left:4px dashed #DED3C8;
+  box-shadow:none;
+}
+.proj-item .pi-today.none .pi-today-tag{background:#E9E1D8;color:#8a7c6e}
+.proj-item .pi-today.none .proj-today{color:#a3968a;background:#EFEAE4}
+.proj-item .pi-today.none .pi-today-text{font-size:13.5px;font-weight:400;color:#a3968a}
+
+@media(max-width:560px){
+  .tl-item{font-size:13.5px}
+  .proj-item .pi-today-text{font-size:15px}
+  .proj-item .pi-today.none .pi-today-text{font-size:14px}
+}
+
+
+/* ==================================================================
+   通用版 · 模块开关（由 config.js 的 modules 控制）
+   ================================================================== */
+.tp-no-ai .ai-btn, .tp-no-ai #ai-tip { display: none !important; }
+.tp-no-shareimg #btn-share-image { display: none !important; }
+.tp-no-sharelink #btn-share-link { display: none !important; }
+.tp-no-reminder #reminder-box { display: none !important; }

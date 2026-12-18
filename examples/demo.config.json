@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "brand": {
+    "name": "示例产品中心",
+    "shortName": "进展同步",
+    "appName": "工作日记",
+    "slogan": "聚焦要事，一句话同步进展",
+    "accent": "#FF7A15"
+  },
+  "workspace": {
+    "slug": "team-demo",
+    "endpoint": "https://team-demo.app.workbuddy.host",
+    "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+    "publishableKey": "wbpk_replace_me",
+    "shareCode": "DEMO0000",
+    "appUrl": "https://team-demo.app.workbuddy.host/?sharecode=DEMO0000"
+  },
+  "deployment": { "version": 1, "date": "2026-12-18" },
+  "members": [
+    { "name": "张三", "role": "负责人" },
+    { "name": "李四", "role": "产品" }
+  ],
+  "preset": "department",
+  "reminder": {
+    "enabled": true,
+    "channel": "wecom",
+    "time": "17:00",
+    "workdaysOnly": true,
+    "webhook": "",
+    "nameToMobile": {},
+    "excludeNames": []
+  }
+}
