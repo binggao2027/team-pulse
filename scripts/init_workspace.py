@@ -27,7 +27,58 @@ SDK_LOCAL = os.path.join(APP, 'assets', 'wbcloud-sdk.js')
 SDK_URL = 'https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js'
 QR_URL = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data='
 
+# 深海青视觉体系：旧橙色系 → 新办公色系。
+# 只在构建时做一次文本替换，模板保持可读、可审阅。
+THEME_MAP = {
+    '#ff7a15': '#0E7490', '#e86300': '#0A5A70', '#ff8922': '#06B6D4',
+    '#ff6200': '#0891B2', '#ffb877': '#67E8F9', '#ffb26b': '#67E8F9',
+    '#ffc08a': '#CFFAFE', '#ffc48c': '#A5F3FC', '#ffd3a8': '#A5F3FC',
+    '#ffd9b8': '#CFFAFE', '#fff0e2': '#ECFEFF', '#fff2e6': '#F0FDFA',
+    '#fff9f3': '#F8FAFC', '#ff8a2b': '#22D3EE', '#ff6a12': '#F59E0B',
+    '#ffdcc0': '#FDE68A', '#c2681a': '#155E75', '#c96a12': '#0E7490',
+    '#b85a0c': '#164E63', '#b04f08': '#155E75', '#faf7f4': '#F8FAFC',
+    '#ff9a4d': '#67E8F9', '#a89b90': '#94A3B8', '#1a1a18': '#0F172A',
+    '#6b5a4b': '#475569', '#8a7c6e': '#64748B', '#a3968a': '#94A3B8',
+    '#b3a396': '#94A3B8', '#8a6b4d': '#475569', '#e8cdb6': '#CBD5E1',
+}
+
 TEXT_FILES = ('index.html', 'styles.css', 'app.js', 'sw.js', 'manifest.webmanifest')
+
+
+def apply_theme(text):
+    """把模板里的旧暖色系统一迁移到深海青色系。
+
+    · 显式映射处理品牌主色与「今日」琥珀高亮；
+    · 其余暖色按色相迁移，保留原有明暗层次，避免界面失去立体感；
+    · 红/绿/紫等语义色与中性灰不受影响。
+    """
+    import re
+    import colorsys
+
+    # 「今日进展」专用琥珀色，必须保留为暖色，形成唯一视觉锚点
+    amber = {'#ff6a12': '#F59E0B', '#ffdcc0': '#FDE68A', '#ffb26b': '#FFB547',
+             '#ffa24c': '#F59E0B', '#ffc188': '#FCD34D', '#a8770e': '#B45309'}
+
+    def one(m):
+        h = m.group(0).lower()
+        if h in THEME_MAP:
+            return THEME_MAP[h]
+        if h in amber:
+            return amber[h]
+        r, g, b = int(h[1:3], 16) / 255, int(h[3:5], 16) / 255, int(h[5:7], 16) / 255
+        hh, ll, ss = colorsys.rgb_to_hls(r, g, b)
+        deg = hh * 360
+        # 保留红/绿/蓝紫等语义色；只迁移橙棕黄区间
+        if not (10 <= deg <= 65 and ss > 0.10):
+            return m.group(0)
+        # 深色压到深青，浅色压到浅青，饱和度略降以免刺眼
+        target_h = 194 if ll > 0.30 else 192
+        target_s = min(ss * 0.62, 0.72)
+        target_l = min(max(ll * 0.96, 0.06), 0.96)
+        rr, gg, bb = colorsys.hls_to_rgb(target_h / 360.0, target_l, target_s)
+        return '#%02X%02X%02X' % (round(rr * 255), round(gg * 255), round(bb * 255))
+
+    return re.sub(r'#[0-9a-fA-F]{6}', one, text)
 
 
 def die(msg):
@@ -110,18 +161,19 @@ def render(cfg, out):
             text = f.read()
         for k, v in mapping.items():
             text = text.replace(k, v)
+        text = apply_theme(text)
         dst = os.path.join(out, name)
         with open(dst, 'w', encoding='utf-8') as f:
             f.write(text)
 
     # 可选换肤：替换主色系（默认值原样保留，避免无谓 diff）
     accent = b.get('accent')
-    if accent and accent.lower() != '#ff7a15':
+    if accent and accent.lower() != '#0e7490':
         path = os.path.join(out, 'styles.css')
         with open(path, encoding='utf-8') as f:
             css = f.read()
-        for a, c in (('#FF7A15', accent), ('#E86300', b.get('accentDeep') or accent),
-                     ('#FF8922', b.get('accentBright') or accent)):
+        for a, c in (('#0E7490', accent), ('#0A5A70', b.get('accentDeep') or accent),
+                     ('#06B6D4', b.get('accentBright') or accent)):
             css = css.replace(a, c).replace(a.lower(), str(c).lower())
         with open(path, 'w', encoding='utf-8') as f:
             f.write(css)
@@ -168,7 +220,8 @@ def render(cfg, out):
                 raw = base64.b64decode(f.read().strip())
             with open(os.path.join(assets_out, fn[:-4]), 'wb') as f:
                 f.write(raw)
-        elif fn.endswith('.png'):
+        else:
+            # SVG 等文本素材直接复制
             shutil.copy2(os.path.join(src_assets, fn), os.path.join(assets_out, fn))
 
     # 云 SDK：优先本地缓存，否则在线取；都不行则提示（app.js 仍有 CDN 兜底）
