@@ -1,6 +1,6 @@
 # 真实团队配置（含内部姓名/手机号/Webhook），绝不入库
 team.config.json
-dist/
+dist*/
 notify.config.json
 *.sent
 

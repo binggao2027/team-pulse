@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>团队进展同频 · 一眼看清团队做到哪了</title>
+<meta name="description" content="一个部门、一个团队、一个临时项目群，都能用的轻量进展同步方案。开源、可定制、可接企业微信/飞书/钉钉机器人。">
+<style>
+:root{
+  --ink:#0F172A; --ink2:#334155; --muted:#64748B; --line:#E2E8F0;
+  --teal:#0E7490; --teal2:#0891B2; --cyan:#06B6D4; --soft:#ECFEFF;
+  --amber:#F59E0B; --amberSoft:#FEF3C7; --bg:#F8FAFC;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.logo img{width:30px;height:30px}
+.nav{display:flex;gap:22px;color:var(--muted);font-size:13px}
+.nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:9px 15px;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:#0A5A70}
+
+/* 首屏 */
+.hero{background:linear-gradient(135deg,#0B2230 0%,#0E3A4A 55%,#126C84 100%);color:#fff;padding:66px 0 74px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.22),transparent 70%)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{display:inline-block;font-size:12px;letter-spacing:1px;color:#A5F3FC;border:1px solid rgba(165,243,252,.35);border-radius:20px;padding:4px 12px;margin-bottom:18px}
+.hero h1{font-size:40px;line-height:1.25;margin:0 0 16px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:#FCD34D}
+.hero p{font-size:16px;color:#CFFAFE;max-width:660px;margin:0 0 26px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-cta .btn.primary{background:var(--amber);border-color:var(--amber);color:#3B2600;font-size:14px;padding:12px 20px}
+.hero-cta .btn.primary:hover{background:#FBBF24}
+.hero-cta .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#fff;font-size:14px;padding:12px 20px}
+.trust{margin-top:30px;display:flex;gap:26px;flex-wrap:wrap;font-size:12px;color:#A5F3FC}
+.trust b{display:block;font-size:17px;color:#fff}
+
+/* 痛点 */
+section{padding:72px 0}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-head .tag{font-size:12px;color:var(--teal);font-weight:800;letter-spacing:1.5px}
+.sec-head h2{font-size:29px;margin:8px 0 10px;letter-spacing:-.3px}
+.sec-head p{color:var(--muted);margin:0;font-size:14px}
+.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pain{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 18px;position:relative;overflow:hidden}
+.pain:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#CBD5E1}
+.pain .q{font-size:32px;color:#E2E8F0;font-weight:800;line-height:1;position:absolute;right:14px;top:10px}
+.pain h3{font-size:15px;margin:0 0 8px;position:relative}
+.pain p{font-size:12.5px;color:var(--muted);margin:0;position:relative}
+.pain .fix{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--teal);font-weight:700}
+
+/* 预览 */
+.demo-sec{background:var(--bg)}
+.frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 44px rgba(15,23,42,.10)}
+.frame-bar{height:42px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 14px;font-size:12px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#CBD5E1}
+.dot:nth-child(1){background:#F87171}.dot:nth-child(2){background:#FBBF24}.dot:nth-child(3){background:#34D399}
+.frame-bar .url{margin-left:8px;background:var(--bg);border-radius:6px;padding:3px 10px;font-family:ui-monospace,monospace;font-size:11px}
+.frame-bar .open{margin-left:auto;color:var(--teal);font-weight:700}
+iframe{display:block;width:100%;height:640px;border:0;background:#fff}
+.demo-note{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+
+/* 特性 */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff}
+.feat .ic{width:42px;height:42px;border-radius:11px;background:var(--soft);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:16px}
+.feat h3{font-size:17px;margin:0 0 9px}
+.feat p{font-size:13.5px;color:var(--muted);margin:0}
+
+/* 场景 */
+.scenes{background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.card b{display:inline-block;font-size:11px;color:var(--teal);background:var(--soft);border-radius:5px;padding:2px 8px;margin-bottom:10px}
+.card h3{margin:0 0 7px;font-size:16px}
+.card p{margin:0;font-size:13px;color:var(--muted)}
+
+/* 结尾 */
+.end{background:linear-gradient(135deg,#0B2230,#126C84);color:#fff;text-align:center;padding:64px 0}
+.end h2{font-size:29px;margin:0 0 12px}
+.end p{color:#A5F3FC;font-size:14px;margin:0 0 24px}
+.end .btn.primary{background:var(--amber);border-color:var(--amber);color:#3B2600;font-size:14px;padding:12px 22px}
+footer{padding:26px 0;text-align:center;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+code{background:var(--bg);padding:2px 6px;border-radius:5px;font-size:12px}
+
+@media(max-width:820px){
+  .pains,.feats,.cards{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+  .nav{display:none}
+  iframe{height:620px}
+  section{padding:52px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="logo"><img src="app/assets/mark.svg" alt=""><span>团队进展同频</span></div>
+  <div class="nav"><a href="#pain">痛点</a><a href="#demo">在线预览</a><a href="#feature">能力</a><a href="#scene">场景</a></div>
+  <a class="btn primary" href="https://github.com/binggao2027/team-pulse" target="_blank" rel="noopener">GitHub 开源</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">MIT 开源 · WorkBuddy Skill · 可自建</span>
+  <h1>群里问一句进度，<br><em>翻两屏就找不到了。</em></h1>
+  <p>让一个部门、一个团队、一个临时项目群，都能用一句话把进展写清楚、留得住、看得见。打开链接就能填，不用注册，不用装软件。</p>
+  <div class="hero-cta">
+    <a class="btn primary" href="#demo">▶ 直接看在线演示</a>
+    <a class="btn ghost" href="https://github.com/binggao2027/team-pulse" target="_blank" rel="noopener">查看源码与文档 ↗</a>
+  </div>
+  <div class="trust">
+    <div><b>10 秒</b>记一条进展</div>
+    <div><b>3 种</b>场景预设</div>
+    <div><b>3 个</b>办公平台机器人</div>
+    <div><b>0 元</b>核心永久开源</div>
+  </div>
+</div></header>
+
+<section id="pain"><div class="wrap">
+  <div class="sec-head"><div class="tag">团队办公的四个老问题</div><h2>不是人不努力，是进展没地方落脚</h2><p>下面每一条，都对应这个方案里的一个具体设计。</p></div>
+  <div class="pains">
+    <div class="pain"><div class="q">1</div><h3>群里问进度，答案会沉底</h3><p>今天问了有人答，明天问就要重新翻聊天记录，关键结论散落各处。</p><div class="fix">→ 一页看全今日进度流</div></div>
+    <div class="pain"><div class="q">2</div><h3>周报靠回忆，细节全丢</h3><p>周五写周报时，周二做过什么已经想不起来，只能写几句空话。</p><div class="fix">→ 每天一句，历史自动留痕</div></div>
+    <div class="pain"><div class="q">3</div><h3>项目卡住没人知道</h3><p>等到交付前才发现某个环节停了一周，中间没有任何人同步过。</p><div class="fix">→ 持续项目 + 到期提醒</div></div>
+    <div class="pain"><div class="q">4</div><h3>提醒靠人喊，容易得罪人</h3><p>负责人天天在群里催填表，既是琐事又伤关系，漏了还得背锅。</p><div class="fix">→ 群机器人每天只提醒没填的人</div></div>
+  </div>
+</div></section>
+
+<section id="demo" class="demo-sec"><div class="wrap">
+  <div class="sec-head"><div class="tag">在线预览</div><h2>不用安装，现在就能点</h2><p>下面是完整可交互的演示：切换身份、填写今日工作、更新项目进展、发表建议，都可以直接试。数据为虚构示例，不会保存任何真实信息。</p></div>
+  <div class="frame">
+    <div class="frame-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+      <span class="url">team-pulse / demo / index.html</span>
+      <a class="open" href="demo/index.html" target="_blank" rel="noopener">全屏打开 ↗</a>
+    </div>
+    <iframe src="demo/index.html" title="团队进展同频在线演示" loading="lazy"></iframe>
+  </div>
+  <div class="demo-note">演示由本地模拟数据驱动，无需云数据库；正式部署时才接入 WorkBuddy 云服务。</div>
+</div></section>
+
+<section id="feature"><div class="wrap">
+  <div class="sec-head"><div class="tag">核心能力</div><h2>克制，但刚好够用</h2><p>不做审批、不做考勤、不做 OKR 打分，只把「做到哪」这件事做扎实。</p></div>
+  <div class="feats">
+    <div class="feat"><div class="ic">✎</div><h3>今日其他工作 · 当天清</h3><p>一件一行，10 秒记完。当天的事当天归零，不堆积成第二个待办列表。</p></div>
+    <div class="feat"><div class="ic">↗</div><h3>持续项目 · 挂到底</h3><p>只有真正跨天的事才建项目。每天写一句，自动形成可追溯的进展时间轴。</p></div>
+    <div class="feat"><div class="ic">◉</div><h3>双通道提醒 · 不打扰</h3><p>应用内只显示与你有关的待办；群里一天一次，只提醒还没填的人，周末可关。</p></div>
+  </div>
+</div></section>
+
+<section id="scene" class="scenes"><div class="wrap">
+  <div class="sec-head"><div class="tag">三种定制场景</div><h2>同一个内核，三种开箱预设</h2><p>改一份配置就能换团队、换品牌、换提醒节奏，不用改代码。</p></div>
+  <div class="cards">
+    <div class="card"><b>department</b><h3>部门日常版</h3><p>成员固定的部门日报 / 周报同步，全模块开启，工作日 17:00 提醒。</p></div>
+    <div class="card"><b>project</b><h3>项目攻坚版</h3><p>有明确起止日期的项目组，强调到期预警与进展留痕，17:30 提醒。</p></div>
+    <div class="card"><b>taskforce</b><h3>专项小组版</h3><p>为一个方案临时组建的小群，关掉 AI 助手，18:00 提醒且不限工作日。</p></div>
+  </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <h2>把团队进展，从聊天记录里救出来。</h2>
+  <p>核心代码与 Skill 永久 MIT 开源；托管、私有化与定制属于可选付费服务。</p>
+  <a class="btn primary" href="https://github.com/binggao2027/team-pulse" target="_blank" rel="noopener">去 GitHub 获取全套方案 ↗</a>
+</div></section>
+
+<footer><div class="wrap">team-pulse · MIT License · 一个部门 / 一个团队 / 一个临时项目群</div></footer>
+</body>
+</html>

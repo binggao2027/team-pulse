@@ -866,9 +866,9 @@
   }
 
   // 单条持续项目卡片：编号 + 彩色竖条，一眼看出这是第几个项目
-  var PC_COLORS = ['#FF7A15', '#2F9E8F', '#6E77D8', '#C2557A', '#4E8DBF', '#A8770E'];
+  var PC_COLORS = ['#0E7490', '#2F9E8F', '#6E77D8', '#C2557A', '#4E8DBF', '#B45309'];
   // 每个项目一块淡淡的底色，颜色与竖条同源，方便一眼数清几个项目
-  var PC_SOFT = ['#FFF3E8', '#EAF7F4', '#EEEFFB', '#FCEEF3', '#EDF4FA', '#FAF5E6'];
+  var PC_SOFT = ['#DDF1F7', '#EAF7F4', '#EEEFFB', '#FCEEF3', '#EDF4FA', '#DCECF1'];
   function projectCardHtml(p, idx) {
     var pct = planPercent(p);
     var today = dayStr();
@@ -1222,7 +1222,7 @@
     var tu = updateOfDay(p.id, today);
     var latest = latestUpdateOf(p.id);
     var i = (idx || 0);
-    var pc = isDone ? '#B4A79A' : PC_COLORS[i % PC_COLORS.length];
+    var pc = isDone ? '#98A5A9' : PC_COLORS[i % PC_COLORS.length];
     var html = '<div class="proj-item' + (isDone ? ' done' : '') + (S.folded[p.id] ? ' folded' : '') + '" data-pid="' + p.id + '" style="--pc:' + pc + '">';
     html += '<div class="proj-row"><span class="sp-num">' + (i + 1) + '</span><span class="proj-title"><span class="proj-status">' + (isDone ? '已结束' : '进行中') + '</span>' + esc(p.title) + '</span>' + foldBtnHtml(p.id) + '</div>';
     if (visibleKeysOf(p)) html += '<div class="sp-vis">' + visibleTagHtml(p) + '</div>';
@@ -2189,9 +2189,9 @@
 
     // 背景
     var g = c.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, '#241a12'); g.addColorStop(.55, '#4a2c12'); g.addColorStop(1, '#1a1a18');
+    g.addColorStop(0, '#151D1F'); g.addColorStop(.55, '#1B363D'); g.addColorStop(1, '#0F172A');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
-    c.globalAlpha = .08; c.fillStyle = '#FF8922';
+    c.globalAlpha = .08; c.fillStyle = '#06B6D4';
     for (var dot = 0; dot < 900; dot++) {
       c.beginPath(); c.arc(Math.random() * W, Math.random() * H, 1.6, 0, 6.284); c.fill();
     }
@@ -2199,18 +2199,18 @@
 
     // logo
     try {
-      var mk = await loadImg('assets/mark.png');
+      var mk = await loadImg('assets/mark.svg');
       c.drawImage(mk, pad, 66, 76, 76);
     } catch (e) { /* 无 logo 不影响 */ }
 
-    c.fillStyle = '#FFB26B'; c.font = '600 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    c.fillStyle = '#67E8F9'; c.font = '600 26px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     c.fillText((_b.name || '团队') + ' · 进展同步', pad + 96, 100);
     c.fillStyle = 'rgba(255,255,255,.55)'; c.font = '500 22px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     c.fillText('每天一句，团队同频', pad + 96, 138);
 
     c.fillStyle = '#fff'; c.font = '700 62px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     c.fillText(_b.appName || '工作日记', pad, 268);
-    c.fillStyle = '#FFC08A'; c.font = '500 27px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    c.fillStyle = '#CFFAFE'; c.font = '500 27px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     c.fillText('持续项目挂到底 · 今日其他工作当天清 · 建议随时提', pad, 318);
 
     // 白卡 + 二维码
@@ -2218,7 +2218,7 @@
     c.fillStyle = '#fff';
     roundRect(c, pad, cy, W - pad * 2, 640, 32); c.fill();
 
-    c.fillStyle = '#231d18'; c.font = '700 34px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+    c.fillStyle = '#191E20'; c.font = '700 34px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
     c.fillText('微信长按识别 · 直接进入', pad + 44, cy + 74);
 
     try {
@@ -2230,15 +2230,15 @@
       var ty = cy + 150;
       c.fillStyle = '#8a7f75'; c.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       c.fillText('不用注册', tx, ty);
-      c.fillStyle = '#231d18'; c.font = '700 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      c.fillStyle = '#191E20'; c.font = '700 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       c.fillText('打开就能用', tx, ty + 44);
       c.fillStyle = '#8a7f75'; c.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       c.fillText('第一次进入', tx, ty + 110);
-      c.fillStyle = '#231d18'; c.font = '700 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      c.fillStyle = '#191E20'; c.font = '700 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       c.fillText('添加到桌面', tx, ty + 154);
       c.fillStyle = '#8a7f75'; c.font = '500 24px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       c.fillText('以后像 App', tx, ty + 220);
-      c.fillStyle = '#231d18'; c.font = '700 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      c.fillStyle = '#191E20'; c.font = '700 30px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
       c.fillText('点图标就进', tx, ty + 264);
     } catch (e) {
       c.fillStyle = '#c25b5b'; c.font = '500 26px sans-serif';
@@ -2358,26 +2358,26 @@
 
     // 背景
     var g = ctx.createLinearGradient(0, 0, 0, height);
-    g.addColorStop(0, '#241a12'); g.addColorStop(0.22, '#5a3310'); g.addColorStop(0.23, '#f7f6f4'); g.addColorStop(1, '#f7f6f4');
+    g.addColorStop(0, '#151D1F'); g.addColorStop(0.22, '#1D4049'); g.addColorStop(0.23, '#EAEDEE'); g.addColorStop(1, '#EAEDEE');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, height);
 
     // 右上角：绘制品牌圆环标识（开口环）
     (function () {
       var cx = W - pad - 34, cy = 62, r = 30;
       var lg = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
-      lg.addColorStop(0, '#FF6200'); lg.addColorStop(1, '#FF8922');
+      lg.addColorStop(0, '#0891B2'); lg.addColorStop(1, '#06B6D4');
       ctx.strokeStyle = lg; ctx.lineWidth = 11; ctx.lineCap = 'butt';
       ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2 + 0.22, Math.PI / 2 - 0.22); ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI / 2 + 0.22, Math.PI * 1.5 - 0.22); ctx.stroke();
     })();
 
-    ctx.fillStyle = '#ff9a4d'; ctx.font = 'bold 22px sans-serif';
+    ctx.fillStyle = '#67E8F9'; ctx.font = 'bold 22px sans-serif';
     ctx.fillText(_b.appName || '工作日记', pad, 62);
-    ctx.fillStyle = '#ffc08a'; ctx.font = '18px sans-serif';
+    ctx.fillStyle = '#CFFAFE'; ctx.font = '18px sans-serif';
     ctx.fillText((_b.name || '团队') + ' · 进展同步', pad, 92);
     ctx.fillStyle = '#fff'; ctx.font = 'bold 38px sans-serif';
     ctx.fillText(new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' }), pad, 152);
-    ctx.fillStyle = '#e8cdb6'; ctx.font = '20px sans-serif';
+    ctx.fillStyle = '#CBD5E1'; ctx.font = '20px sans-serif';
     ctx.fillText('今日 ' + list.length + ' 人 · 持续项目优先展示 · 让每一步进展都被看见', pad, 196);
 
     y = 270;
@@ -2386,50 +2386,50 @@
       ctx.fillStyle = '#fff';
       roundRect(ctx, pad - 8, y - 30, W - (pad - 8) * 2, b.h, 14);
       ctx.fill();
-      ctx.fillStyle = a.role === 'boss' ? '#FF6200' : '#FF8922';
+      ctx.fillStyle = a.role === 'boss' ? '#0891B2' : '#06B6D4';
       ctx.beginPath(); ctx.arc(pad + 14, y, 20, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(avatarText(a.name), pad + 14, y + 7);
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#231d18'; ctx.font = 'bold 24px sans-serif';
+      ctx.fillStyle = '#191E20'; ctx.font = 'bold 24px sans-serif';
       ctx.fillText(a.name + (a.role === 'boss' ? ' · 管理者' : ''), pad + 46, y + 8);
-      ctx.fillStyle = '#a89b90'; ctx.font = '16px sans-serif';
+      ctx.fillStyle = '#94A3B8'; ctx.font = '16px sans-serif';
       ctx.textAlign = 'right'; ctx.fillText(fmtTime(a.updated), W - pad, y + 6); ctx.textAlign = 'left';
 
       var ty = y + 48;
       // 第一类：持续项目（优先）
       b.projs.forEach(function (p) {
         var pct = planPercent(p);
-        ctx.fillStyle = '#E86300'; ctx.font = 'bold 21px sans-serif';
+        ctx.fillStyle = '#0A5A70'; ctx.font = 'bold 21px sans-serif';
         ctx.fillText('◆ ' + p.title.slice(0, 22) + '　' + pct + '%', pad + 4, ty + 8);
         ty += 32;
         if (p.due_at) {
-          ctx.fillStyle = '#b59a84'; ctx.font = '16px sans-serif';
+          ctx.fillStyle = '#869FA6'; ctx.font = '16px sans-serif';
           ctx.fillText('   时间进度 ' + pct + '% · 预计结束 ' + fmtDT(p.due_at), pad + 4, ty + 6);
           ty += 28;
         }
         var tu = updateOfDay(p.id, today);
-        ctx.fillStyle = tu ? '#6d5137' : '#b0a094';
+        ctx.fillStyle = tu ? '#3F575F' : '#92A0A5';
         ctx.font = '18px sans-serif';
         ctx.fillText('   ' + (tu ? '今日：' + tu.content.slice(0, 26) : '今日暂无更新'), pad + 4, ty + 6);
         ty += 32;
       });
       // 第二类：今日其他工作
       if (b.lines.length) {
-        ctx.fillStyle = '#3d322a'; ctx.font = '26px sans-serif';
+        ctx.fillStyle = '#2C3537'; ctx.font = '26px sans-serif';
         b.lines.forEach(function (ln) { ctx.fillText(ln, pad + 4, ty); ty += 40; });
       }
       // 建议（含点赞）
       b.cmts.forEach(function (c) {
         var n = likesFor(c.id).length;
-        ctx.fillStyle = '#FF6200'; ctx.font = '20px sans-serif';
+        ctx.fillStyle = '#0891B2'; ctx.font = '20px sans-serif';
         ctx.fillText('└ ' + c.author_name + '：' + c.content.slice(0, 30) + (n ? ' 👍' + n : ''), pad + 12, ty + 6);
         ty += 40;
       });
       y += b.h + 20;
     });
 
-    ctx.fillStyle = '#a89b90'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#94A3B8'; ctx.font = '16px sans-serif'; ctx.textAlign = 'center';
     ctx.fillText((_b.name || '团队') + ' · ' + (_b.slogan || '让每一步进展都被看见'), W / 2, height - 40);
     ctx.textAlign = 'left';
 

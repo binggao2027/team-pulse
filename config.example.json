@@ -1,16 +1,14 @@
 {
   "schemaVersion": 1,
-
   "brand": {
     "name": "示例产品中心",
     "shortName": "进展同步",
     "appName": "工作日记",
     "slogan": "聚焦要事，一句话同步进展",
-    "accent": "#FF7A15",
-    "accentDeep": "#E86300",
-    "accentBright": "#FF8922"
+    "accent": "#0E7490",
+    "accentDeep": "#0A5A70",
+    "accentBright": "#06B6D4"
   },
-
   "workspace": {
     "slug": "team-demo",
     "endpoint": "https://team-demo.app.workbuddy.host",
@@ -19,20 +17,25 @@
     "shareCode": "DEMO0000",
     "appUrl": "https://team-demo.app.workbuddy.host/?sharecode=DEMO0000"
   },
-
   "deployment": {
     "version": 1,
     "date": "2026-12-18"
   },
-
   "members": [
-    { "name": "张三", "role": "负责人" },
-    { "name": "李四", "role": "产品" },
-    { "name": "王五", "role": "研发" }
+    {
+      "name": "张三",
+      "role": "负责人"
+    },
+    {
+      "name": "李四",
+      "role": "产品"
+    },
+    {
+      "name": "王五",
+      "role": "研发"
+    }
   ],
-
   "preset": "department",
-
   "modules": {
     "daily": true,
     "projects": true,
@@ -43,7 +46,6 @@
     "shareImage": true,
     "shareLink": true
   },
-
   "reminder": {
     "enabled": true,
     "channel": "wecom",
