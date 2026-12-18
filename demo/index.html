@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7490">
+<meta name="description" content="远航科技 · 产品增长组 · 聚焦要事，一句话同步进展">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="进展同步">
+<link rel="manifest" >
+<link rel="apple-touch-icon" href="../app/assets/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="../app/assets/mark.svg">
+<link rel="icon" type="image/png" href="../app/assets/favicon.png">
+<title>远航科技 · 产品增长组 · 聚焦要事，一句话同步进展</title>
+<link rel="stylesheet" href="../app/styles.css?v=1">
+</head>
+<body>
+
+<!-- 主界面（打开即用，无需登录） -->
+<div id="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><img src="../app/assets/mark.svg" alt="远航科技 · 产品增长组"></div>
+      <div class="brand-text"><b>进展同步</b><small>远航科技 · 产品增长组 · 聚焦要事，一句话同步进展</small></div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-share-image" class="btn btn-ghost btn-sm" title="生成可发到微信群的长图">日报图</button>
+      <button id="btn-share-link" class="btn btn-ghost btn-sm" title="生成入口图，发到群里">拉人进群</button>
+      <button id="btn-me" class="avatar avatar-me" title="切换身份"></button>
+    </div>
+  </header>
+
+  <div id="data-banner" class="data-banner" hidden>
+    <span>部分数据暂时没同步上，正在自动重试</span>
+    <button type="button" id="btn-reload">立即重试</button>
+  </div>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-date" id="hero-date"></div>
+        <h1 id="hero-title">重要工作，推进到哪了？</h1>
+        <p id="hero-sub">聚焦要事，一句话同步进展，让团队同频。</p>
+      </div>
+      <div class="hero-right">
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120">
+            <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0891B2"/><stop offset="100%" stop-color="#06B6D4"/>
+            </linearGradient></defs>
+            <circle class="ring-bg" cx="60" cy="60" r="52"/>
+            <circle id="ring-fill" class="ring-fill" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="ring-label"><b id="ring-num">0/0</b><small>已填报</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="reminder-box" class="reminder-box" hidden></div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="today">今日进度</button>
+    <button class="tab" data-view="history">历史查阅</button>
+    <button class="tab" data-view="mine">我的填写</button>
+  </nav>
+
+  <!-- 安装到桌面引导 -->
+  <div id="install-banner" class="install-banner" hidden>
+    <div class="install-banner-ico">⤓</div>
+    <div class="install-banner-txt">
+      <b>安装到桌面，一键打开</b>
+      <span id="install-banner-tip">像 App 一样使用，下次不用再找链接</span>
+    </div>
+    <button id="btn-install" class="btn btn-primary btn-sm">安装</button>
+    <button id="install-banner-close" class="install-banner-x" title="暂时关闭">✕</button>
+  </div>
+
+  <main>
+    <!-- 今日 -->
+    <section id="view-today" class="view">
+      <div class="member-strip" id="member-strip"></div>
+      <div id="stream-filter" class="stream-filter" hidden></div>
+      <div class="stream-head"><span class="stream-title">今日进度流</span><span class="stream-hint">每条工作下方可提建议 · 点符号也能反馈</span></div>
+      <div id="stream" class="stream"></div>
+      <div id="empty-today" class="empty" hidden><div class="empty-ico">◇</div><p>今天还没有人填报</p><button class="btn btn-primary btn-sm" data-jump="mine">第一个填写</button></div>
+    </section>
+
+    <!-- 历史 -->
+    <section id="view-history" class="view" hidden>
+      <div class="panel">
+        <div class="panel-head"><b>日历速览</b><span id="cal-month"></span></div>
+        <div class="calendar" id="calendar"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><b>进展时间轴</b><input id="history-search" class="search" type="search" placeholder="搜索姓名或内容"></div>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- 我的填写 -->
+    <section id="view-mine" class="view" hidden>
+      <!-- 身份（置顶） -->
+      <div class="panel identity-panel" id="identity-inline">
+        <div class="panel-head"><b>我的身份</b><span class="tip" id="identity-tip">填一次，本机自动记住</span></div>
+        <div class="id-saved" id="identity-saved" hidden>
+          <span class="id-avatar" id="identity-avatar">＋</span>
+          <span class="id-name" id="identity-name"></span>
+          <span class="id-role" id="identity-role"></span>
+          <button type="button" class="id-edit" id="identity-edit">修改</button>
+        </div>
+        <div class="id-row" id="identity-row">
+          <div class="field"><label>我的名字</label>
+            <input id="me-name-inline" type="text" maxlength="12" placeholder="输入姓名，同事能看到是你填的"></div>
+          <div class="field"><label>身份</label>
+            <select id="me-role-inline"><option value="member">员工</option><option value="boss">老板 / 管理者</option></select></div>
+          <button type="button" id="identity-confirm" class="btn btn-primary id-confirm">确定</button>
+        </div>
+        <div class="id-pick-wrap" id="identity-pick-wrap" hidden>
+          <div class="id-pick-title">或在名单里点自己的名字，手机、电脑都不用再打字</div>
+          <div class="id-pick" id="identity-pick"></div>
+        </div>
+      </div>
+
+      <div class="panel mine-panel">
+        <div class="panel-head"><b>我的今日进度</b><span id="mine-date"></span></div>
+        <!-- 第一类：持续项目（重点，跨天存在） -->
+        <div class="work-section project-section">
+          <div class="work-section-head">
+            <div class="ws-title-row">
+              <b>① 持续项目 <span class="sec-tag">重点</span><span class="proj-count" id="proj-count"></span></b>
+              <button id="btn-toggle-projects" class="collapse-btn" aria-expanded="true">
+                <span class="collapse-txt">收起</span><span class="collapse-ico">▾</span>
+              </button>
+            </div>
+            <p class="sec-desc">重要且持续性工作，设置开始日期和预计结束日期。（最多可修改 3 次结束日期）</p>
+          </div>
+          <div id="projects-body">
+            <div id="my-projects" class="my-projects"></div>
+          </div>
+          <button id="btn-toggle-project-form" class="btn btn-soft btn-sm">＋ 新增持续项目</button>
+          <div id="project-form" class="project-form" hidden>
+            <div class="field">
+              <label>项目名称 <span class="tip">例：A-7 菌株发酵工艺放大验证</span></label>
+              <input id="proj-title" type="text" maxlength="40" placeholder="输入项目名称">
+            </div>
+            <div class="field-row">
+              <div class="field"><label>开始日期</label>
+                <button type="button" class="dt-btn" id="proj-start-btn">选择开始日期</button></div>
+              <div class="field"><label>预计结束日期 <span class="tip">最多可修改 3 次</span></label>
+                <button type="button" class="dt-btn" id="proj-due-btn">选择结束日期</button></div>
+            </div>
+            <div class="field">
+              <label>当前进展 <span class="tip">一句话，可随时更新</span></label>
+              <input id="proj-note" type="text" maxlength="120" placeholder="例：已完成小试，正在做中试放大">
+            </div>
+            <div class="field">
+              <label>谁可见 <span class="tip">默认所有人都能看到</span></label>
+              <div class="vis-pick" id="proj-vis"></div>
+            </div>
+            <div class="form-actions">
+              <button id="btn-add-project" class="btn btn-primary btn-sm">添加项目</button>
+              <button id="btn-cancel-project" class="btn btn-ghost btn-sm">取消</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第二类：今日其他工作（当天填报，次日不展示） -->
+        <div class="work-section daily-section">
+          <div class="work-section-head">
+            <div>
+              <b>② 今日其他工作 <span class="sec-tag sec-tag-plain">日常</span></b>
+              <p class="sec-desc">当天做的事，当天展示，次日自动清空</p>
+            </div>
+          </div>
+          <div id="my-day-items" class="my-day-items"></div>
+          <div class="field">
+            <textarea id="mine-progress" rows="2" maxlength="200" placeholder="写一条今天做的事，例：完成 A-7 菌株第三轮发酵优化，产量提升 12%。"></textarea>
+            <div class="ai-bar">
+              <span class="ai-label">AI 助手</span>
+              <button class="ai-btn" data-ai="correct">校正</button>
+              <button class="ai-btn" data-ai="distill">提炼</button>
+              <button class="ai-btn" data-ai="fill">帮填</button>
+              <span class="ai-count" id="progress-count">0/200</span>
+            </div>
+            <div id="ai-tip" class="ai-tip" hidden></div>
+          </div>
+          <div class="field">
+            <label>这一条谁可见 <span class="tip">默认所有人都能看到，只影响要添加的这一条</span></label>
+            <div class="vis-pick" id="item-vis"></div>
+          </div>
+          <div class="mine-actions">
+            <button id="btn-add-item" class="btn btn-primary btn-lg">添加这一条</button>
+            <span class="tip">Enter 添加 · Shift+Enter 换行</span>
+            <span id="mine-saved" class="saved-hint" hidden>已添加</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel tips-panel">
+        <div class="panel-head"><b>填写说明</b></div>
+        <p><b>持续项目</b>是重要且持续的工作，设好开始日期和预计结束日期后，每天点「填写今日进展」记一句进展，团队都能看到每天的推进节奏；项目没结束就一直挂在你的名字下。</p>
+        <p>项目做完可以<b>提前结束</b>（随时可点，不必等到预计时间）；预计结束时间如实际有变可修改 3 次，每次修改都会留痕。</p>
+        <p><b>今日其他工作</b>一条一条记：写完一条点「添加这一条」，接着写下一条；每条都能单独收到建议。用「动词 + 对象 + 结果/数据」写，例如：<em>完成 12 批次原料检验，1 批次异常已隔离。</em>次日自动不再展示。</p>
+      </div>
+      <p class="ver-line">当前版本 v34 · 2026-12-15</p>
+      <div class="panel install-panel">
+        <div class="panel-head"><b>安装到桌面 · 一键打开</b></div>
+        <p class="install-intro">装好后手机、电脑桌面会出现「进展同步」图标，点开即用，不用每次到群里翻链接。</p>
+        <div class="install-guide">
+          <div class="guide-block">
+            <div class="guide-title"><span class="guide-ico">▣</span> 手机</div>
+            <p><b>安卓</b>：点右上角「⋮」→「添加到主屏幕 / 安装应用」。</p>
+            <p><b>苹果 iPhone</b>：点底部「分享」→「添加到主屏幕」。</p>
+            <p class="guide-note">若在微信里打开，先点右上角「⋯」→「在浏览器打开」，再按上面步骤安装。</p>
+          </div>
+          <div class="guide-block">
+            <div class="guide-title"><span class="guide-ico">▤</span> 电脑</div>
+            <p>用 Chrome / Edge 打开本页，点地址栏右侧的 <b>安装图标 ⊕</b>，或浏览器菜单 →「安装此应用」。</p>
+            <p class="guide-note">装好后桌面/开始菜单会出现图标，双击即可全屏打开。</p>
+          </div>
+        </div>
+        <button id="btn-install-panel" class="btn btn-primary" hidden>立即安装到桌面</button>
+        <p id="install-state" class="install-state"></p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="bn active" data-view="today"><span>◈</span>今日</button>
+    <button class="bn" data-view="history"><span>▤</span>历史</button>
+    <button class="bn" data-view="mine"><span>✎</span>我的填写</button>
+  </nav>
+</div>
+
+<!-- 建议弹层 -->
+<div id="comment-modal" class="modal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b id="comment-title">建议</b><button class="icon-btn" data-close="comment-modal">✕</button></div>
+    <p class="sheet-desc" id="comment-desc">任何人都可以提建议；不想打字时，直接点下面的符号也能表达。</p>
+    <div id="quick-row" class="quick-row"></div>
+    <div class="comment-list" id="comment-list"></div>
+    <div class="comment-compose"><textarea id="comment-input" rows="4" placeholder="写下你的建议…"></textarea><button id="comment-send" class="btn btn-primary btn-sm">发送建议</button></div>
+  </div>
+</div>
+
+<!-- 拉人进群（入口图 / 二维码） -->
+<div id="share-modal" class="modal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b>分享到「进度群」</b><button class="icon-btn" data-close="share-modal">✕</button></div>
+    <p class="sheet-desc">微信群打不开陌生链接，发「一张图」最稳：群里长按识别就能进，不用注册。</p>
+    <div class="share-qr">
+      <img id="share-qr-img" src="../app/assets/qr.png" alt="progress entry qr">
+      <div class="share-qr-txt">
+        <b>进度群 · 入口码</b>
+        <p>同事长按这张图 →「识别图中二维码」→ 直接进入。</p>
+        <p class="tip">建议同时点「保存入口图」，发一张带标题的海报，比单发二维码更好看。</p>
+      </div>
+    </div>
+    <div class="share-steps">
+      <div class="ss-item"><i>1</i><div><b>保存入口图</b><span>点下面「保存入口图」，存到相册</span></div></div>
+      <div class="ss-item"><i>2</i><div><b>发到「进度群」</b><span>配一句：每天在这填一句进展</span></div></div>
+      <div class="ss-item"><i>3</i><div><b>同事长按识别</b><span>打开后「添加到主屏幕」，以后点图标进，像 App</span></div></div>
+    </div>
+    <div class="share-actions">
+      <button id="btn-build-entry" class="btn btn-primary">保存入口图</button>
+      <button id="btn-copy-link" class="btn btn-plain">复制链接（备用）</button>
+    </div>
+    <p class="share-note">微信群不支持直接"安装"网页，所以入口图 = 二维码 + 添加到桌面的引导，是目前最接近「点开就用」的方式。</p>
+  </div>
+</div>
+
+<!-- 身份切换弹层 -->
+<div id="me-modal" class="modal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b>切换身份</b><button class="icon-btn" data-close="me-modal">✕</button></div>
+    <p class="sheet-desc">本机身份用于区分「谁填写」和「谁提建议」，不改变已保存的内容。</p>
+    <div class="field"><label>姓名</label><input id="me-name" type="text" maxlength="12"></div>
+    <div class="field"><label>角色</label><select id="me-role"><option value="member">员工</option><option value="boss">老板 / 管理者</option></select></div>
+    <button id="me-save" class="btn btn-primary">保存身份</button>
+    <button id="me-reset" class="btn btn-danger btn-sm">清空本机数据</button>
+  </div>
+</div>
+
+<!-- 日报图预览 -->
+<div id="image-modal" class="modal" hidden>
+  <div class="sheet sheet-wide">
+    <div class="sheet-head"><b id="image-title">日报图 · 可保存到手机发到微信群</b><button class="icon-btn" data-close="image-modal">✕</button></div>
+    <div class="image-preview"><img id="share-img" alt="日报图预览"></div>
+    <div class="share-actions"><button id="img-download" class="btn btn-primary">保存图片</button><span class="tip">手机上长按图片也可保存</span></div>
+  </div>
+</div>
+
+<!-- 修改预计结束日期 -->
+<div id="due-modal" class="modal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b id="due-title">修改预计结束日期</b><button class="icon-btn" data-close="due-modal">✕</button></div>
+    <p class="sheet-desc" id="due-desc">结束日期最多可修改 3 次，每次修改都会留痕。</p>
+    <div class="field"><label>新的预计结束日期</label>
+      <button type="button" class="dt-btn" id="due-btn">选择日期</button></div>
+    <div id="due-history" class="plan-history" hidden></div>
+    <button id="due-save" class="btn btn-primary">保存新的结束日期</button>
+  </div>
+</div>
+
+<!-- 项目每日进展弹层 -->
+<div id="proj-update-modal" class="modal" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b id="pu-title">更新项目进展</b><button class="icon-btn" data-close="proj-update-modal">✕</button></div>
+    <p class="sheet-desc" id="pu-desc">记录今天这条项目推进到哪一步，同事和老板都能看到。</p>
+    <div class="field">
+      <label>今日进展 <span class="tip" id="pu-date"></span></label>
+      <textarea id="pu-input" rows="3" maxlength="200" placeholder="例：完成中试第二批投料，转化率 68%，下周做三批验证。"></textarea>
+      <div class="pu-count"><span id="pu-count">0/200</span></div>
+    </div>
+    <div class="field">
+      <label>时间进度 <span class="tip">按开始 / 预计完成时间自动计算</span></label>
+      <div id="pu-progress" class="pu-progress"></div>
+    </div>
+    <div class="form-actions">
+      <button id="pu-save" class="btn btn-primary">保存今日进展</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<!-- 日期时间选择（自带「确定」，避免原生选择器选完不知道有没有选上） -->
+<div id="dt-modal" class="modal" hidden>
+  <div class="sheet dt-sheet">
+    <div class="sheet-head"><b id="dt-title">选择时间</b><button class="icon-btn" data-close="dt-modal">✕</button></div>
+    <div class="dt-head">
+      <button type="button" class="dt-nav" id="dt-prev" title="上个月">‹</button>
+      <b id="dt-ym"></b>
+      <button type="button" class="dt-nav" id="dt-next" title="下个月">›</button>
+    </div>
+    <div class="dt-week"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+    <div class="dt-grid" id="dt-grid"></div>
+    <div class="dt-quick">
+      <button type="button" data-dtq="today">今天</button>
+      <button type="button" data-dtq="tomorrow">明天</button>
+      <button type="button" data-dtq="week">一周后</button>
+      <button type="button" data-dtq="month">一个月后</button>
+    </div>
+    <div class="form-actions dt-actions">
+      <button type="button" class="btn btn-plain" id="dt-cancel">取消</button>
+      <button type="button" class="btn btn-primary" id="dt-ok">确定</button>
+    </div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script src="mock-cloud.js"></script>
+<script src="../app/app.js?v=1"></script>
+</body>
+</html>
