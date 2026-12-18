@@ -8,14 +8,14 @@
 
 ## 🔗 在线预览（可直接点开体验）
 
-**https://team-pulse-preview.app.workbuddy.host/?sharecode=JAUXYZIHWZ**
+**GitHub Pages 官方预览：https://binggao2027.github.io/team-pulse/**
+
+备用预览：https://team-pulse-preview.app.workbuddy.host/?sharecode=JAUXYZIHWZ
 
 页面里嵌了完整可交互的演示：切换身份、填写今日工作、更新项目进展、发表建议，都能直接试。演示使用虚构数据和本地模拟存储，不依赖任何后端。
 
-**如需管理这个已发布应用，请前往「设置—数据管理—应用」中管理。**
-
 - GitHub 仓库：https://github.com/binggao2027/team-pulse
-- 想让预览也走 GitHub Pages：仓库根目录已放好 `index.html`，在仓库 Settings → Pages 里选 `main` 分支 `/ (root)` 即可，无需额外构建。
+- Pages 已开启，来源为 `main` 分支 `/ (root)`；根目录的 `.nojekyll` 确保静态文件直接发布，无需任何构建步骤。
 
 ---
 
